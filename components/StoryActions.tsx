@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  getStoryProgress,
+  loadBookmarks,
+  toggleBookmark,
+  type ReadingProgress,
+} from "@/lib/storage";
+
+interface StoryActionsProps {
+  slug: string;
+  firstChapter: number;
+}
+
+export function StoryActions({ slug, firstChapter }: StoryActionsProps) {
+  const [progress, setProgress] = useState<ReadingProgress | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setProgress(getStoryProgress(slug));
+      setSaved(loadBookmarks().includes(slug));
+    };
+    sync();
+    window.addEventListener("goctruyen:storage", sync);
+    return () => window.removeEventListener("goctruyen:storage", sync);
+  }, [slug]);
+
+  const targetChapter = progress ? progress.chapterNumber : firstChapter;
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 pt-2">
+      <Link
+        href={`/truyen/${slug}/${targetChapter}`}
+        className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#245949] text-white text-sm font-medium hover:bg-[#1b4438] transition-colors"
+      >
+        {progress ? `Đọc tiếp Chương ${progress.chapterNumber}` : "Đọc từ đầu"}
+      </Link>
+
+      <button
+        type="button"
+        onClick={() => setSaved(toggleBookmark(slug))}
+        aria-pressed={saved}
+        className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium border transition-colors ${
+          saved
+            ? "bg-[#245949]/10 border-[#245949]/30 text-[#245949]"
+            : "bg-white border-[#e6e0d4] text-[#1f1d1a] hover:bg-[#f2efe8]"
+        }`}
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill={saved ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+        </svg>
+        {saved ? "Đã lưu vào tủ" : "Lưu vào tủ"}
+      </button>
+    </div>
+  );
+}
