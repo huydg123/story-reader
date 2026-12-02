@@ -52,7 +52,7 @@ export default function BookshelfPage() {
     <div className="min-h-full flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-10">
         <div>
           <h1 className="font-sans text-2xl font-bold tracking-tight text-[var(--text-main)]">
             Tủ sách của bạn

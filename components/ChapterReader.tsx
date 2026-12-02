@@ -144,7 +144,7 @@ export function ChapterReader({
       <header
         className={`sticky top-0 z-30 border-b backdrop-blur-xs transition-colors ${t.topbar} ${t.border}`}
       >
-        <div className="max-w-3xl mx-auto px-4 h-13 flex items-center justify-between gap-3">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 h-13 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <Link
               href={`/truyen/${story.slug}`}
@@ -336,7 +336,7 @@ export function ChapterReader({
       </header>
 
       {/* Reading Area */}
-      <main className="flex-1 w-full max-w-[68ch] mx-auto px-5 sm:px-8 py-8 sm:py-12">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12">
         <header className={`pb-6 mb-8 border-b ${t.border}`}>
           <p className={`text-xs uppercase tracking-wider font-medium ${t.muted}`}>
             {story.title} · {story.author}

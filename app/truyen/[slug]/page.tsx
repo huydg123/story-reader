@@ -49,7 +49,7 @@ export default async function StoryDetailPage({
     <div className="min-h-full flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-8">
         {/* Breadcrumb */}
         <nav
           aria-label="Đường dẫn"

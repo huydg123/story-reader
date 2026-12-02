@@ -222,7 +222,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
       {/* Main 2-column Layout: Catalog + Rankings Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Main Column */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-9 space-y-5">
           {/* Header & Filters */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -325,7 +325,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
               </button>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
               {filteredStories.map((story) => {
                 const prog = progressMap[story.slug];
                 return (
@@ -389,7 +389,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
         </div>
 
         {/* Right Sidebar: Rankings & Quick Genres */}
-        <aside className="lg:col-span-4 space-y-5">
+        <aside className="lg:col-span-3 space-y-5">
           {/* Rankings Box */}
           <section
             aria-labelledby="sidebar-ranking-heading"

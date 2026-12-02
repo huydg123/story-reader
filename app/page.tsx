@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <div className="min-h-full flex flex-col">
       <SiteHeader />
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
         <Suspense
           fallback={
             <p className="text-sm text-[var(--text-muted)]">Đang tải danh sách truyện...</p>
