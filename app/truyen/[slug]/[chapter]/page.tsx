@@ -12,7 +12,7 @@ export function generateStaticParams() {
     story.chapters.map((chapter) => ({
       slug: story.slug,
       chapter: String(chapter.number),
-    }))
+    })),
   );
 }
 
@@ -55,7 +55,8 @@ export default async function ChapterPage({
   }
 
   const chapter = story.chapters[chapterIndex];
-  const prevChapter = chapterIndex > 0 ? story.chapters[chapterIndex - 1] : null;
+  const prevChapter =
+    chapterIndex > 0 ? story.chapters[chapterIndex - 1] : null;
   const nextChapter =
     chapterIndex < story.chapters.length - 1
       ? story.chapters[chapterIndex + 1]
