@@ -12,6 +12,7 @@ import {
 } from "@/lib/stories";
 import { loadAllProgress, type ReadingProgress } from "@/lib/storage";
 import { BookCover } from "@/components/BookCover";
+import { FeaturedCarousel } from "@/components/FeaturedCarousel";
 
 function normalizeVi(text: string): string {
   return text
@@ -83,7 +84,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
   }, [progressMap, stories]);
 
   const featuredStories = useMemo(() => {
-    return [...stories].sort((a, b) => b.votes - a.votes).slice(0, 4);
+    return [...stories].sort((a, b) => b.votes - a.votes).slice(0, 12);
   }, [stories]);
 
   const topRanked = useMemo(() => {
@@ -170,54 +171,8 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
         </section>
       )}
 
-      {/* Featured / Recommended Strip (on default home view) */}
-      {isDefaultView && (
-        <section aria-labelledby="featured-heading">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-1.5 h-5 rounded-full bg-orange-500" />
-              <h2
-                id="featured-heading"
-                className="font-sans font-bold text-base sm:text-lg text-[var(--text-main)]"
-              >
-                Truyện đề cử nổi bật
-              </h2>
-            </div>
-            <Link
-              href="/bang-xep-hang"
-              className="text-xs font-semibold text-[var(--accent-text)] hover:underline"
-            >
-              Bảng xếp hạng →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            {featuredStories.map((story) => (
-              <Link
-                key={story.slug}
-                href={`/truyen/${story.slug}`}
-                className="group flex flex-col p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-warm)] hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--accent-text)]/40 transition-all duration-200"
-              >
-                <div className="flex justify-center mb-3 relative">
-                  <BookCover story={story} size="md" />
-                  <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-orange-500 text-white shadow-xs">
-                    HOT
-                  </span>
-                </div>
-                <h3 className="font-sans font-bold text-sm text-[var(--text-main)] line-clamp-2 leading-snug group-hover:text-[var(--accent-text)] transition-colors">
-                  {story.title}
-                </h3>
-                <div className="mt-auto pt-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                  <span>{story.genre}</span>
-                  <span className="font-semibold text-amber-500">
-                    ★ {story.rating.toFixed(1)}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Featured / Recommended Auto-playing Carousel (on default home view) */}
+      {isDefaultView && <FeaturedCarousel stories={featuredStories} />}
 
       {/* Main 2-column Layout: Catalog + Rankings Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -332,32 +287,32 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
                   <Link
                     key={story.slug}
                     href={`/truyen/${story.slug}`}
-                    className="flex gap-4 p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-warm)] hover:border-[var(--accent-text)]/40 hover:shadow-sm transition-all group"
+                    className="flex gap-4 sm:gap-5 p-4 sm:p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-warm)] hover:border-[var(--accent-text)]/50 hover:shadow-md transition-all group"
                   >
                     <BookCover story={story} size="md" />
 
                     <div className="min-w-0 flex-1 flex flex-col">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-sans font-bold text-base sm:text-lg text-[var(--text-main)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
+                        <h3 className="font-sans font-bold text-lg sm:text-xl text-[var(--text-main)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
                           {story.title}
                         </h3>
-                        <span className="shrink-0 text-xs font-bold text-amber-500">
+                        <span className="shrink-0 text-xs sm:text-sm font-bold text-amber-500">
                           ★ {story.rating.toFixed(1)}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                      <div className="flex flex-wrap items-center gap-2 mt-2">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${ORIGIN_BADGE[story.origin]}`}
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${ORIGIN_BADGE[story.origin]}`}
                         >
                           {story.origin}
                         </span>
-                        <span className="text-xs text-[var(--text-muted)]">
+                        <span className="text-xs sm:text-sm text-[var(--text-muted)]">
                           {story.author} · {story.genre}
                         </span>
                       </div>
 
-                      <p className="text-sm text-[var(--text-muted)] line-clamp-2 mt-2 leading-relaxed">
+                      <p className="text-sm text-[var(--text-muted)] line-clamp-3 mt-2.5 leading-relaxed">
                         {story.synopsis}
                       </p>
 

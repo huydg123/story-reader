@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="g15" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c192c"/>
+      <stop offset="60%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#07101c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#g15)"/>
+  <!-- City skyline -->
+  <rect x="20" y="130" width="35" height="160" fill="#0f233d"/>
+  <rect x="65" y="95" width="45" height="195" fill="#132c4c"/>
+  <rect x="130" y="115" width="40" height="175" fill="#0f233d"/>
+  <rect x="180" y="145" width="40" height="145" fill="#132c4c"/>
+  <rect y="290" width="240" height="70" fill="#060d18"/>
+  <!-- Man in suit -->
+  <g transform="translate(84,158)">
+    <path d="M18 38 L50 38 L58 135 L10 135 Z" fill="#0f172a"/>
+    <path d="M26 38 L34 60 L42 38" fill="#ffffff"/>
+    <circle cx="34" cy="24" r="9.5" fill="#f3d8c4"/>
+    <path d="M24 22 C24 13 44 13 44 22 Z" fill="#111827"/>
+  </g>
+</svg>

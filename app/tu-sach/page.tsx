@@ -16,7 +16,9 @@ import { BookCover } from "@/components/BookCover";
 export default function BookshelfPage() {
   const stories = getAllStories();
   const [bookmarks, setBookmarks] = useState<string[]>([]);
-  const [progressMap, setProgressMap] = useState<Record<string, ReadingProgress>>({});
+  const [progressMap, setProgressMap] = useState<
+    Record<string, ReadingProgress>
+  >({});
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export default function BookshelfPage() {
     })
     .filter(
       (item): item is { story: Story; progress: ReadingProgress } =>
-        item !== null
+        item !== null,
     );
 
   return (
@@ -58,7 +60,8 @@ export default function BookshelfPage() {
             Tủ sách của bạn
           </h1>
           <p className="text-sm text-[var(--text-muted)] mt-1">
-            Truyện bạn đã lưu và lịch sử đọc gần đây được ghi nhớ ngay trên trình duyệt này.
+            Truyện bạn đã lưu và lịch sử đọc gần đây được ghi nhớ ngay trên
+            trình duyệt này.
           </p>
         </div>
 
@@ -76,7 +79,8 @@ export default function BookshelfPage() {
           ) : savedStories.length === 0 ? (
             <div className="bg-[var(--bg-surface)] border border-[var(--border-warm)] rounded-lg p-6 text-sm text-[var(--text-muted)]">
               Bạn chưa lưu truyện nào. Khi xem thông tin truyện, hãy bấm nút{" "}
-              <strong className="text-[var(--text-main)]">Lưu vào tủ</strong> để tìm lại nhanh hơn.
+              <strong className="text-[var(--text-main)]">Lưu vào tủ</strong> để
+              tìm lại nhanh hơn.
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -166,7 +170,8 @@ export default function BookshelfPage() {
                       {story.title}
                     </p>
                     <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                      Đang dừng ở Chương {progress.chapterNumber}: {progress.chapterTitle}
+                      Đang dừng ở Chương {progress.chapterNumber}:{" "}
+                      {progress.chapterTitle}
                     </p>
                   </div>
                   <span className="text-xs font-medium text-[var(--accent)] shrink-0">

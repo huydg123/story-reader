@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="g10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="55%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#g10)"/>
+  <circle cx="165" cy="95" r="38" fill="#fed7aa" opacity="0.75"/>
+  <!-- Torii gate -->
+  <rect x="45" y="135" width="150" height="12" rx="2" fill="#991b1b"/>
+  <rect x="65" y="147" width="12" height="145" fill="#7f1d1d"/>
+  <rect x="163" y="147" width="12" height="145" fill="#7f1d1d"/>
+  <rect y="290" width="240" height="70" fill="#2b0d05"/>
+  <!-- Person in autumn kimono -->
+  <g transform="translate(94,178)">
+    <path d="M14 34 L38 34 L46 112 L6 112 Z" fill="#fef3c7"/>
+    <circle cx="26" cy="22" r="8.5" fill="#f7dec8"/>
+    <path d="M17 22 C17 12 35 12 35 22 Z" fill="#1c1917"/>
+  </g>
+  <!-- Maple leaves -->
+  <circle cx="40" cy="60" r="5" fill="#fb923c"/>
+  <circle cx="95" cy="82" r="4" fill="#fdba74"/>
+  <circle cx="200" cy="155" r="5" fill="#f97316"/>
+</svg>

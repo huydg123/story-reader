@@ -2,14 +2,15 @@ import type { Story } from "@/lib/stories";
 
 interface BookCoverProps {
   story: Story;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "fill";
 }
 
 export function BookCover({ story, size = "md" }: BookCoverProps) {
   const sizeClasses = {
-    sm: "w-16 h-24",
-    md: "w-24 h-36 sm:w-28 sm:h-40",
-    lg: "w-36 h-52 sm:w-44 sm:h-64",
+    sm: "w-20 h-28",
+    md: "w-32 h-48 sm:w-36 sm:h-52",
+    lg: "w-44 h-64 sm:w-52 sm:h-76",
+    fill: "w-full aspect-[2/3]",
   }[size];
 
   const originCode =
@@ -28,7 +29,8 @@ export function BookCover({ story, size = "md" }: BookCoverProps) {
       <img
         src={story.coverImage}
         alt={`Bìa truyện ${story.title}`}
-        className="w-full h-full object-cover"
+        draggable={false}
+        className="w-full h-full object-cover pointer-events-none"
         loading="lazy"
       />
 
@@ -39,8 +41,8 @@ export function BookCover({ story, size = "md" }: BookCoverProps) {
       />
 
       {/* Origin tag on medium/large covers */}
-      {size !== "sm" && (
-        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-black/65 text-white text-[9px] font-bold tracking-wider">
+      {size !== "sm" && size !== "fill" && (
+        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 bg-black/65 text-white text-[10px] font-bold tracking-wider">
           {originCode}
         </span>
       )}

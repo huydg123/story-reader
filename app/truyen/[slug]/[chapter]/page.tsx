@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -36,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ChapterPage({
+async function ChapterContent({
   params,
 }: {
   params: Promise<{ slug: string; chapter: string }>;
@@ -69,5 +70,23 @@ export default async function ChapterPage({
       prevChapter={prevChapter}
       nextChapter={nextChapter}
     />
+  );
+}
+
+export default function ChapterPage({
+  params,
+}: {
+  params: Promise<{ slug: string; chapter: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm text-[var(--text-muted)]">
+          Đang tải nội dung chương...
+        </div>
+      }
+    >
+      <ChapterContent params={params} />
+    </Suspense>
   );
 }

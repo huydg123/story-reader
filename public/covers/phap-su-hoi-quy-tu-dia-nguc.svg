@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="g11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b0e"/>
+      <stop offset="55%" stop-color="#450a0a"/>
+      <stop offset="100%" stop-color="#0f0507"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#g11)"/>
+  <circle cx="120" cy="160" r="82" stroke="#f97316" stroke-width="2" stroke-dasharray="8 5" opacity="0.5"/>
+  <!-- Mage with glowing staff -->
+  <g transform="translate(80,115)">
+    <path d="M22 44 L58 44 L70 155 L10 155 Z" fill="#18181b"/>
+    <circle cx="40" cy="28" r="11" fill="#f3d8c4"/>
+    <path d="M29 26 L36 12 L44 18 L52 12 L54 26 Z" fill="#09090b"/>
+    <line x1="68" y1="20" x2="64" y2="155" stroke="#a16207" stroke-width="3.5"/>
+    <circle cx="68" cy="18" r="9" fill="#fb923c"/>
+  </g>
+</svg>

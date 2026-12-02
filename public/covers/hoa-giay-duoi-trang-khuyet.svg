@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="g17" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#31102f"/>
+      <stop offset="55%" stop-color="#701a75"/>
+      <stop offset="100%" stop-color="#1e0a1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#g17)"/>
+  <path d="M155 60 A30 30 0 1 0 185 95 A24 24 0 1 1 155 60 Z" fill="#fae8ff" opacity="0.85"/>
+  <!-- Woman silhouette with lantern -->
+  <g transform="translate(78,145)">
+    <path d="M20 44 L56 44 L72 165 L4 165 Z" fill="#f5d0fe"/>
+    <circle cx="38" cy="28" r="10" fill="#fce4d4"/>
+    <path d="M28 28 C28 16 48 16 48 28 Z" fill="#1c1917"/>
+    <circle cx="64" cy="96" r="10" fill="#fbbf24"/>
+  </g>
+</svg>

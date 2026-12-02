@@ -103,10 +103,10 @@ export default function RankingsPage() {
                     idx === 0
                       ? "bg-amber-500 text-white"
                       : idx === 1
-                      ? "bg-slate-400 text-white"
-                      : idx === 2
-                      ? "bg-orange-600 text-white"
-                      : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
+                        ? "bg-slate-400 text-white"
+                        : idx === 2
+                          ? "bg-orange-600 text-white"
+                          : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
                   }`}
                 >
                   {idx + 1}
@@ -121,13 +121,15 @@ export default function RankingsPage() {
                     </h2>
                     <span className="shrink-0 text-xs font-bold text-[var(--accent-text)]">
                       {tab === "views" && `${story.views} lượt đọc`}
-                      {tab === "votes" && `${story.votes.toLocaleString("vi-VN")} đề cử`}
+                      {tab === "votes" &&
+                        `${story.votes.toLocaleString("vi-VN")} đề cử`}
                       {tab === "rating" && `★ ${story.rating.toFixed(1)} / 5.0`}
                     </span>
                   </div>
 
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                    {story.author} · {story.origin} · {story.genre} · {story.status}
+                    {story.author} · {story.origin} · {story.genre} ·{" "}
+                    {story.status}
                   </p>
                   <p className="text-xs sm:text-sm text-[var(--text-muted)] line-clamp-1 mt-1.5">
                     {story.synopsis}
