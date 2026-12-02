@@ -1,14 +1,29 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --bg-paper: #faf8f4;
+  --bg-paper: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2efe8;
-  --text-main: #1f1d1a;
-  --text-muted: #6b655c;
-  --border-warm: #e6e0d4;
-  --accent: #245949;
-  --accent-hover: #1b4438;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-warm: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #2563eb;
+}
+
+.dark {
+  --bg-paper: #0b1120;
+  --bg-surface: #131c31;
+  --bg-subtle: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-warm: #24324a;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-text: #38bdf8;
 }
 
 @theme inline {
@@ -30,6 +45,6 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }

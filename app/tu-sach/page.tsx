@@ -25,9 +25,12 @@ export default function BookshelfPage() {
       setProgressMap(loadAllProgress());
       setLoaded(true);
     };
-    sync();
+    const frame = requestAnimationFrame(sync);
     window.addEventListener("goctruyen:storage", sync);
-    return () => window.removeEventListener("goctruyen:storage", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("goctruyen:storage", sync);
+    };
   }, []);
 
   const savedStories = bookmarks
@@ -40,7 +43,10 @@ export default function BookshelfPage() {
       const story = stories.find((s) => s.slug === prog.slug);
       return story ? { story, progress: prog } : null;
     })
-    .filter((item): item is { story: Story; progress: ReadingProgress } => item !== null);
+    .filter(
+      (item): item is { story: Story; progress: ReadingProgress } =>
+        item !== null
+    );
 
   return (
     <div className="min-h-full flex flex-col">
@@ -48,10 +54,10 @@ export default function BookshelfPage() {
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
         <div>
-          <h1 className="font-serif text-2xl font-semibold text-[#1f1d1a]">
+          <h1 className="font-sans text-2xl font-bold tracking-tight text-[var(--text-main)]">
             Tủ sách của bạn
           </h1>
-          <p className="text-sm text-[#6b655c] mt-1">
+          <p className="text-sm text-[var(--text-muted)] mt-1">
             Truyện bạn đã lưu và lịch sử đọc gần đây được ghi nhớ ngay trên trình duyệt này.
           </p>
         </div>
@@ -60,17 +66,17 @@ export default function BookshelfPage() {
         <section aria-labelledby="saved-heading" className="space-y-3">
           <h2
             id="saved-heading"
-            className="text-sm font-semibold uppercase tracking-wide text-[#6b655c]"
+            className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Truyện đã lưu ({savedStories.length})
           </h2>
 
           {!loaded ? (
-            <p className="text-sm text-[#6b655c]">Đang tải...</p>
+            <p className="text-sm text-[var(--text-muted)]">Đang tải...</p>
           ) : savedStories.length === 0 ? (
-            <div className="bg-white border border-[#e6e0d4] rounded-lg p-6 text-sm text-[#6b655c]">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-warm)] rounded-lg p-6 text-sm text-[var(--text-muted)]">
               Bạn chưa lưu truyện nào. Khi xem thông tin truyện, hãy bấm nút{" "}
-              <strong className="text-[#1f1d1a]">Lưu vào tủ</strong> để tìm lại nhanh hơn.
+              <strong className="text-[var(--text-main)]">Lưu vào tủ</strong> để tìm lại nhanh hơn.
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -79,7 +85,7 @@ export default function BookshelfPage() {
                 return (
                   <div
                     key={story.slug}
-                    className="flex gap-3.5 p-4 rounded-lg bg-white border border-[#e6e0d4]"
+                    className="flex gap-3.5 p-4 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-warm)]"
                   >
                     <Link href={`/truyen/${story.slug}`} className="shrink-0">
                       <BookCover story={story} size="sm" />
@@ -88,12 +94,12 @@ export default function BookshelfPage() {
                       <div>
                         <Link
                           href={`/truyen/${story.slug}`}
-                          className="font-serif font-semibold text-base text-[#1f1d1a] hover:text-[#245949] transition-colors"
+                          className="font-serif font-semibold text-base text-[var(--text-main)] hover:text-[var(--accent)] transition-colors"
                         >
                           {story.title}
                         </Link>
-                        <p className="text-xs text-[#6b655c] mt-0.5">
-                          {story.author} · {story.genre}
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                          {story.author} · {story.origin} · {story.genre}
                         </p>
                       </div>
                       <div className="flex items-center justify-between gap-2 pt-2">
@@ -103,7 +109,7 @@ export default function BookshelfPage() {
                               ? `/truyen/${story.slug}/${prog.chapterNumber}`
                               : `/truyen/${story.slug}/1`
                           }
-                          className="text-xs font-medium text-[#245949] hover:underline"
+                          className="text-xs font-medium text-[var(--accent)] hover:underline"
                         >
                           {prog
                             ? `Đọc tiếp Chương ${prog.chapterNumber} →`
@@ -112,7 +118,7 @@ export default function BookshelfPage() {
                         <button
                           type="button"
                           onClick={() => toggleBookmark(story.slug)}
-                          className="text-xs text-[#6b655c] hover:text-[#9e3f33] transition-colors"
+                          className="text-xs text-[var(--text-muted)] hover:text-red-500 transition-colors"
                         >
                           Bỏ lưu
                         </button>
@@ -129,38 +135,41 @@ export default function BookshelfPage() {
         <section aria-labelledby="history-heading" className="space-y-3">
           <h2
             id="history-heading"
-            className="text-sm font-semibold uppercase tracking-wide text-[#6b655c]"
+            className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]"
           >
             Lịch sử đọc ({historyItems.length})
           </h2>
 
           {!loaded ? (
-            <p className="text-sm text-[#6b655c]">Đang tải...</p>
+            <p className="text-sm text-[var(--text-muted)]">Đang tải...</p>
           ) : historyItems.length === 0 ? (
-            <div className="bg-white border border-[#e6e0d4] rounded-lg p-6 text-sm text-[#6b655c]">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-warm)] rounded-lg p-6 text-sm text-[var(--text-muted)]">
               Chưa có lịch sử đọc.{" "}
-              <Link href="/" className="text-[#245949] font-medium hover:underline">
+              <Link
+                href="/"
+                className="text-[var(--accent)] font-medium hover:underline"
+              >
                 Khám phá danh sách truyện
               </Link>{" "}
               để bắt đầu.
             </div>
           ) : (
-            <div className="bg-white border border-[#e6e0d4] rounded-lg divide-y divide-[#e6e0d4]">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-warm)] rounded-lg divide-y divide-[var(--border-warm)]">
               {historyItems.map(({ story, progress }) => (
                 <Link
                   key={story.slug}
                   href={`/truyen/${story.slug}/${progress.chapterNumber}`}
-                  className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-[#faf8f4] transition-colors"
+                  className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-[var(--bg-paper)] transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="font-serif font-medium text-sm sm:text-base text-[#1f1d1a] truncate">
+                    <p className="font-serif font-medium text-sm sm:text-base text-[var(--text-main)] truncate">
                       {story.title}
                     </p>
-                    <p className="text-xs text-[#6b655c] truncate mt-0.5">
+                    <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
                       Đang dừng ở Chương {progress.chapterNumber}: {progress.chapterTitle}
                     </p>
                   </div>
-                  <span className="text-xs font-medium text-[#245949] shrink-0">
+                  <span className="text-xs font-medium text-[var(--accent)] shrink-0">
                     Đọc tiếp →
                   </span>
                 </Link>

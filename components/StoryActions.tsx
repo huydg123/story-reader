@@ -23,9 +23,12 @@ export function StoryActions({ slug, firstChapter }: StoryActionsProps) {
       setProgress(getStoryProgress(slug));
       setSaved(loadBookmarks().includes(slug));
     };
-    sync();
+    const frame = requestAnimationFrame(sync);
     window.addEventListener("goctruyen:storage", sync);
-    return () => window.removeEventListener("goctruyen:storage", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("goctruyen:storage", sync);
+    };
   }, [slug]);
 
   const targetChapter = progress ? progress.chapterNumber : firstChapter;
@@ -34,7 +37,7 @@ export function StoryActions({ slug, firstChapter }: StoryActionsProps) {
     <div className="flex flex-wrap items-center gap-3 pt-2">
       <Link
         href={`/truyen/${slug}/${targetChapter}`}
-        className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#245949] text-white text-sm font-medium hover:bg-[#1b4438] transition-colors"
+        className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[var(--accent)] text-white text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
       >
         {progress ? `Đọc tiếp Chương ${progress.chapterNumber}` : "Đọc từ đầu"}
       </Link>
@@ -45,8 +48,8 @@ export function StoryActions({ slug, firstChapter }: StoryActionsProps) {
         aria-pressed={saved}
         className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium border transition-colors ${
           saved
-            ? "bg-[#245949]/10 border-[#245949]/30 text-[#245949]"
-            : "bg-white border-[#e6e0d4] text-[#1f1d1a] hover:bg-[#f2efe8]"
+            ? "bg-[var(--accent)]/12 border-[var(--accent)]/40 text-[var(--accent)]"
+            : "bg-[var(--bg-paper)] border-[var(--border-warm)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)]"
         }`}
       >
         <svg

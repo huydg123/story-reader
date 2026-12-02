@@ -1,10 +1,14 @@
 export type Genre =
-  | "Đời thường"
-  | "Trinh thám"
   | "Tiên hiệp"
+  | "Huyền huyễn"
+  | "Light Novel"
   | "Ngôn tình"
-  | "Kỳ ảo"
-  | "Kinh dị";
+  | "Trinh thám"
+  | "Đô thị"
+  | "Dị giới"
+  | "Hệ thống";
+
+export type Origin = "Trung Quốc" | "Nhật Bản" | "Hàn Quốc";
 
 export interface Chapter {
   number: number;
@@ -17,10 +21,16 @@ export interface Story {
   slug: string;
   title: string;
   author: string;
+  translator: string;
+  origin: Origin;
   genre: Genre;
   status: "Hoàn thành" | "Đang ra";
   updatedAt: string;
   views: string;
+  viewsCount: number;
+  votes: number;
+  rating: number;
+  coverImage: string;
   coverTone: {
     bg: string;
     accent: string;
@@ -31,139 +41,40 @@ export interface Story {
 }
 
 export const GENRES: Genre[] = [
-  "Đời thường",
-  "Trinh thám",
   "Tiên hiệp",
+  "Huyền huyễn",
+  "Light Novel",
   "Ngôn tình",
-  "Kỳ ảo",
-  "Kinh dị",
+  "Trinh thám",
+  "Đô thị",
+  "Dị giới",
+  "Hệ thống",
 ];
+
+export const ORIGINS: Origin[] = ["Trung Quốc", "Nhật Bản", "Hàn Quốc"];
 
 export const STORIES: Story[] = [
   {
-    slug: "tiem-sach-cuoi-hem",
-    title: "Tiệm Sách Cuối Hẻm",
-    author: "Minh Khuê",
-    genre: "Đời thường",
-    status: "Hoàn thành",
-    updatedAt: "Hôm nay",
-    views: "14.2K",
-    coverTone: {
-      bg: "#EAE3D2",
-      accent: "#7C4D3A",
-      text: "#2B2118",
-    },
-    synopsis:
-      "Nằm sâu trong con hẻm nhỏ Sài Gòn, tiệm sách cũ của ông Tư chỉ mở cửa vào buổi chiều. Mỗi cuốn sách ở đây đều cất giữ một mảnh ký ức của người chủ cũ — và đôi khi, chúng tự tìm đến đúng người đang cần.",
-    chapters: [
-      {
-        number: 1,
-        title: "Mùi giấy cũ và tách trà nhạt",
-        updatedAt: "3 ngày trước",
-        content: [
-          "Con hẻm 42 đường Nguyễn Đình Chiểu có một cái ngách nhỏ đến mức hai chiếc xe máy tránh nhau phải khép cả gương. Cuối ngách là tiệm sách của ông Tư, không biển hiệu đèn led, chỉ có tấm bảng gỗ sơn chữ trắng đã tróc mất nửa nét chữ 'Sách Cũ'.",
-          "Tôi tìm đến tiệm vào một buổi chiều mưa dầm tháng Chín. Thực ra lúc đó chỉ định trú mưa, nhưng mùi giấy ngả vàng quyện với hương trà lài thoang thoảng từ bên trong khiến tôi bước hẳn qua bậc thềm.",
-          "Ông Tư ngồi sau chiếc bàn gỗ thấp, kính lão trễ xuống sống mũi, tay đang dán lại gáy một cuốn từ điển Pháp-Việt cũ. Thấy khách vào, ông không vồn vã chào mời, chỉ gật nhẹ đầu: 'Cứ xem tự nhiên đi cháu, mưa còn lâu mới tạnh.'",
-          "Kệ sách cao chạm trần, xếp kín từ truyện chưởng Kim Dung bìa sờn, tiểu thuyết Tự Lực Văn Đoàn in trước năm 75, cho tới những tập tạp chí Kiến Thức Ngày Nay mỏng dính. Tôi rút đại một cuốn bìa xanh nhạt nằm ở ngăn ngang tầm mắt. Khi mở trang đầu tiên ra, một tờ giấy ghi chú gấp tư rơi xuống nền gạch bông.",
-          "Trên tờ giấy là nét chữ bút máy màu tím đã hơi nhòe: 'Gửi người mượn tiếp theo: nếu bạn cũng đang thấy lạc lối ở tuổi hai mươi lăm, nhớ đừng bỏ bữa tối nhé.'",
-          "Tôi bật cười thành tiếng. Ông Tư ngước lên nhìn qua gọng kính, nheo mắt: 'Tìm thấy thư cũ à? Tiệm này nhiều lắm. Người ta bán sách đi, đôi khi quên lấy lại mấy thứ kẹp bên trong.'",
-        ],
-      },
-      {
-        number: 2,
-        title: "Cuốn sổ tay không có tên chủ",
-        updatedAt: "2 ngày trước",
-        content: [
-          "Từ hôm đó, chiều thứ Sáu nào tôi cũng ghé tiệm ông Tư. Không hẳn vì thiếu sách đọc, mà vì ở đó không ai hỏi tôi tháng này lương bao nhiêu, bao giờ lấy vợ, hay dự định tương lai thế nào.",
-          "Tuần thứ ba, tôi để ý thấy một cô gái mặc áo sơ mi trắng hay ngồi ở góc gần cửa sổ. Cô ấy không đọc tiểu thuyết mà luôn tìm những cuốn sách về thực vật học hoặc bản đồ cũ. Mỗi lần chọn được cuốn ưng ý, cô lại ghi chép gì đó vào một cuốn sổ nhỏ bọc vải bố.",
-          "Một hôm trời sập tối sớm, cô gái vội chạy ra bắt xe buýt khi cơn giông ập tới, để quên cuốn sổ trên chiếc ghế đẩu gỗ. Tôi nhặt lên, định đuổi theo nhưng đầu hẻm đã vắng tanh.",
-          "Ông Tư bảo: 'Cứ để lại bàn chú, mai mốt thế nào cô bé cũng quay lại tìm. Con bé tên Lan, làm bên bảo tàng thành phố, tuần nào chẳng ghé.'",
-          "Đêm đó về phòng trọ, tôi cứ nghĩ mãi về dòng chữ tím trong cuốn sách lần trước và cuốn sổ bọc vải bố. Hóa ra giữa thành phố ồn ào này, vẫn có những người lặng lẽ giữ thói quen viết tay và đi tìm những thứ chậm rãi như thế.",
-        ],
-      },
-      {
-        number: 3,
-        title: "Chiều nắng sau cơn mưa cuối mùa",
-        updatedAt: "Hôm nay",
-        content: [
-          "Thứ Bảy tuần sau, khi tôi vừa bước vào tiệm đã thấy Lan ngồi sẵn ở bàn trà. Cuốn sổ bọc vải bố nằm ngay ngắn trước mặt cô, bên cạnh là hai tách trà nóng.",
-          "'Chú Tư bảo anh là người nhặt giúp tôi cuốn sổ hôm trước,' Lan nói, giọng nhẹ và rõ. 'Cảm ơn anh nhiều nhé. Mấy ghi chép thực địa trong đó mà mất chắc tôi làm lại mất cả tháng.'",
-          "Chúng tôi nói chuyện từ chuyện những hàng cây cổ thụ trên đường Tôn Đức Thắng sắp bị đốn hạ, sang chuyện những tờ giấy kẹp trong sách cũ. Tôi kể cho Lan nghe về mẩu giấy 'đừng bỏ bữa tối' ở tuổi hai mươi lăm.",
-          "Lan cười, đôi mắt cong lên: 'Nghe giống lời khuyên của một người rất hiền. Mà gần đây có quán hủ tiếu gõ ngon lắm, anh đã ăn tối chưa?'",
-          "Ngoài kia, nắng chiều cuối mùa hắt xiên qua mái tôn cũ, rọi những vệt bụi vàng li ti bay lơ lửng giữa hai dãy kệ sách. Ông Tư vẫn cặm cụi dán gáy sách, giả vờ như không nghe thấy hai đứa trẻ đang rủ nhau đi ăn tối.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "ho-so-ga-xe-lua-cu",
-    title: "Hồ Sơ Ga Xe Lửa Cũ",
-    author: "Trần Hải Đăng",
-    genre: "Trinh thám",
-    status: "Đang ra",
-    updatedAt: "1 ngày trước",
-    views: "28.6K",
-    coverTone: {
-      bg: "#263238",
-      accent: "#C97B63",
-      text: "#ECEFF1",
-    },
-    synopsis:
-      "Mười lăm năm sau vụ mất tích bí ẩn trên chuyến tàu đêm đi Lào Cai, thám tử tư Lâm nhận được một chiếc vé tàu cũ kẹp trong phong bì không địa chỉ người gửi. Con tàu đó giờ đã ngừng chạy, nhưng sự thật thì chưa từng ngủ yên.",
-    chapters: [
-      {
-        number: 1,
-        title: "Chiếc vé tàu ngày 14 tháng 11",
-        updatedAt: "5 ngày trước",
-        content: [
-          "Phong bì được nhét dưới khe cửa văn phòng vào khoảng giữa đêm và sáu giờ sáng. Không tem, không dấu bưu điện, chỉ có tên tôi — 'Nguyễn Tùng Lâm' — viết bằng mực đen nét cứng.",
-          "Bên trong là một tấm vé tàu hỏa bằng bìa cứng kiểu cũ, loại bấm lỗ ở mép. Chuyến SP3, Hà Nội – Lào Cai, toa số 4, giường 18. Ngày khởi hành in mờ: 14/11/2011.",
-          "Tôi ngồi thẫn thờ nhìn tấm vé suốt mười phút. Ngày 14 tháng 11 năm 2011 là đêm mưa lớn làm sạt lở đoạn đường sắt qua Yên Bái. Chuyến SP3 phải dừng khẩn cấp giữa rừng suốt bốn tiếng đồng hồ. Và sáng hôm sau, khi tàu tới ga Lào Cai, hành khách ở giường 18 toa 4 — kỹ sư địa chất Phan Quốc Huy — đã biến mất không dấu vết.",
-          "Hồ sơ vụ đó khi ấy khép lại với kết luận 'có thể nạn nhân tự ý rời tàu khi tàu dừng và gặp tai nạn trong rừng'. Nhưng người nhà ông Huy chưa từng tìm thấy thi thể, còn tôi hồi đó mới ra trường, chỉ là cậu thực tập sinh đi phụ việc cho đội điều tra.",
-          "Mười lăm năm trôi qua, ai lại gửi tấm vé này cho tôi? Và tại sao mặt sau tấm vé lại có một dãy số viết vội bằng bút chì: '21.482, 104.891'?",
-        ],
-      },
-      {
-        number: 2,
-        title: "Tọa độ giữa thung lũng",
-        updatedAt: "3 ngày trước",
-        content: [
-          "Dãy số sau tấm vé là tọa độ GPS. Khi nhập lên bản đồ vệ tinh, điểm đánh dấu rơi đúng vào một thung lũng hẹp cách ga Trái Hút chừng bảy cây số về phía tây — nơi không có đường lớn, chỉ có một con suối cạn và vài nếp nhà sàn bỏ hoang.",
-          "Trước khi lên đường, tôi tìm gặp ông Vinh, nguyên trưởng tàu chuyến SP3 năm xưa, giờ đã nghỉ hưu và sống trong một căn nhà tập thể gần ga Gia Lâm.",
-          "Ông Vinh rót nước chè đặc, bàn tay hơi run khi nhìn tấm vé tôi đặt lên bàn. Ông im lặng hồi lâu rồi mới khẽ thở dài: 'Cậu Lâm này, đêm đó không chỉ có một người xuống tàu đâu.'",
-          "'Ý bác là sao?' tôi hỏi, người hơi chồm về phía trước.",
-          "'Lúc tàu dừng vì sạt lở, trời tối như mực, mưa quất rát mặt. Tôi cầm đèn pin đi kiểm tra các toa thì thấy cửa lên xuống cuối toa 4 hé mở. Dưới bậc thang có dấu bùn của hai đôi giày khác nhau. Một đôi đế bằng, một đôi ủng đi rừng. Nhưng sáng ra điểm danh, chỉ thiếu mỗi ông Huy.'",
-        ],
-      },
-      {
-        number: 3,
-        title: "Người gác ghi năm cũ",
-        updatedAt: "1 ngày trước",
-        content: [
-          "Chuyến tàu sáng đưa tôi ngược lên Yên Bái. Trời đầu đông mù sương, hai bên đường ray cỏ dại mọc um tùm phủ kín những thanh tà vẹt gỗ cũ thay ra từ đợt nâng cấp tuyến.",
-          "Ga Trái Hút buổi trưa vắng ngắt. Tôi tìm đến trạm gác ghi phía bắc, nơi ông Năm — người đã gác chắn ở đoạn này suốt ba mươi năm — đang ngồi sửa lại chiếc đèn tín hiệu.",
-          "Khi tôi nhắc đến đêm 14/11/2011 và đưa bức ảnh cũ của kỹ sư Phan Quốc Huy ra, ông Năm khựng lại. Ông không nhìn vào mặt ông Huy, mà nhìn chằm chằm vào chiếc ba lô vải bạt đeo trên vai người kỹ sư trong ảnh.",
-          "'Cái ba lô có khâu miếng vải đỏ ở quai này...' ông Năm lẩm bẩm. 'Sáng hôm sau khi trời hửng, tôi đi tuần đường thì thấy một người đàn ông mặc áo mưa bộ đội vác đúng cái ba lô này đi dọc bờ suối về phía bản Làng Cù. Tôi tưởng người đi kiểm lâm nên không hỏi.'",
-          "Tim tôi đập mạnh một nhịp. Nếu kỹ sư Huy bị hại, kẻ kia đã lấy đi thứ gì trong chiếc ba lô đó? Và quan trọng hơn: người vừa gửi tấm vé cho tôi ngày hôm qua là ai — nhân chứng còn sống, hay chính hung thủ muốn kết thúc một câu chuyện đã kéo dài quá lâu?",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "van-kiem-quy-tong",
-    title: "Vạn Kiếm Quy Tông",
-    author: "Thanh Phong Tử",
+    slug: "kiem-lai-thien-ngoai",
+    title: "Kiếm Lai Thiên Ngoại",
+    author: "Phong Hỏa Hí Chư Hầu",
+    translator: "Mây Trắng",
+    origin: "Trung Quốc",
     genre: "Tiên hiệp",
-    status: "Đang ra",
+    status: "Hoàn thành",
     updatedAt: "2 giờ trước",
-    views: "52.1K",
+    views: "128.4K",
+    viewsCount: 128400,
+    votes: 4820,
+    rating: 4.9,
+    coverImage: "/covers/kiem-lai-thien-ngoai.svg",
     coverTone: {
       bg: "#213832",
       accent: "#C8A96A",
       text: "#F2EFE9",
     },
     synopsis:
-      "Thiếu niên gác thư viện ở ngoại môn Thanh Vân Tông vô tình nhặt được thanh kiếm gỉ sét không có kiếm linh. Trong thời đại ai cũng truy cầu thần binh pháp bảo, hắn chỉ dùng thanh sắt vụn ấy để chẻ củi, cho đến ngày sơn môn gặp đại kiếp.",
+      "Thiếu niên gác Tàng Kinh Các ở ngoại môn Thanh Vân Tông vô tình nhặt được thanh đoản kiếm gỉ sét không có kiếm linh. Trong thời đại ai cũng truy cầu thần binh pháp bảo, hắn chỉ dùng thanh sắt vụn ấy để chẻ củi, cho đến ngày sơn môn gặp đại kiếp.",
     chapters: [
       {
         number: 1,
@@ -174,7 +85,7 @@ export const STORIES: Story[] = [
           "Lục Trần năm nay mười bảy tuổi, tư chất bình thường, linh căn tạp nham nên nhập môn bốn năm vẫn chỉ dừng ở Luyện Khí tầng ba. Người đồng môn khinh thường, gọi hắn là 'Lục mọt sách', nhưng hắn lại thấy bằng lòng. Ở đây yên tĩnh, mỗi tháng vẫn lĩnh đủ ba khối hạ phẩm linh thạch.",
           "Chiều hôm ấy, khi dọn dẹp đống sắt vụn sau kệ sách mục, Lục Trần chạm tay vào một thanh đoản kiếm đen sì, lưỡi sứt mẻ, vỏ gỗ đã mục nát phân nửa. Lạ ở chỗ, dù phủ đầy bụi nhưng khi cầm lên, thanh kiếm nặng trịch như núi đá, hoàn toàn không tương xứng với kích thước của nó.",
           "Hắn thử rót một tia linh khí vào thân kiếm. Không có kiếm minh, không có hào quang chói lòa như trong thoại bản vẫn kể. Tia linh khí vừa chạm vào liền biến mất không tăm tích, như giọt nước rơi xuống sa mạc.",
-          "'Quả nhiên là đồ bỏ đi,' Lục Trần lắc đầu, tiện tay giắt sau lưng mang về viện nhỏ. Hắn nghĩ thầm, thân kiếm nặng thế này, ngày mai đem ra chẻ mấy khúc củi thông cứng đầu cũng đỡ tốn sức.",
+          "'Quả nhiên là đồ bỏ đi,' Lục Trần lắc đầu, tiện tay giắt sau lưng mang về tiểu viện. Hắn nghĩ thầm, thân kiếm nặng thế này, ngày mai đem ra chẻ mấy khúc củi thông cứng đầu cũng đỡ tốn sức.",
         ],
       },
       {
@@ -204,155 +115,369 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    slug: "mua-ha-khong-co-tieng-ve",
-    title: "Mùa Hạ Không Có Tiếng Ve",
-    author: "An Nhiên",
+    slug: "ky-uc-tiem-ca-phe-mua",
+    title: "Ký Ức Tiệm Cà Phê Mưa",
+    author: "Morisaki Haruki",
+    translator: "Hako Team",
+    origin: "Nhật Bản",
+    genre: "Light Novel",
+    status: "Hoàn thành",
+    updatedAt: "5 giờ trước",
+    views: "94.2K",
+    viewsCount: 94200,
+    votes: 3910,
+    rating: 4.8,
+    coverImage: "/covers/ky-uc-tiem-ca-phe-mua.svg",
+    coverTone: {
+      bg: "#EAE3D2",
+      accent: "#7C4D3A",
+      text: "#2B2118",
+    },
+    synopsis:
+      "Nằm sâu trong con ngõ nhỏ khu Shimokitazawa ở Tokyo, tiệm cà phê 'Shigure' chỉ mở cửa vào những ngày trời đổ mưa. Người ta đồn rằng khi uống cạn tách cà phê pha phin ở đây, bạn có thể viết một lá thư gửi về quá khứ — nhưng tuyệt đối không được thay đổi kết cục.",
+    chapters: [
+      {
+        number: 1,
+        title: "Chuông gió đồng ở Shimokitazawa",
+        updatedAt: "3 ngày trước",
+        content: [
+          "Mùa mưa tháng Sáu ở Tokyo luôn đến theo một cách lặng lẽ đến khó chịu. Không có những tiếng sấm rền vang, chỉ có màn mưa bụi giăng kín từ sáng sớm đến tận đêm khuya, phủ lên đường ray tàu điện Odakyu một lớp hơi nước xám bạc.",
+          "Tôi rẽ vào con ngõ nhỏ sau nhà ga Shimokitazawa để tránh cơn gió lạnh. Cuối ngõ, dưới mái hiên gỗ sẫm màu, một tấm bảng nhỏ viết tay bằng phấn trắng treo hờ hững: 'Hôm nay mở cửa — Cà phê Shigure'.",
+          "Đẩy cánh cửa gỗ nặng trịch, tiếng chuông đồng vang lên thanh thoát. Mùi hạt cà phê Ethiopia rang vừa quyện với mùi gỗ tuyết tùng ấm áp ập tới, xua tan ngay cái ẩm ướt của buổi chiều muộn.",
+          "Đứng sau quầy bar là một người phụ nữ trạc bốn mươi tuổi, tóc búi gọn, mặc tạp dề vải lanh màu chàm. Cô ấy không tỏ ra ngạc nhiên khi thấy một cậu sinh viên ướt sũng bước vào, chỉ khẽ cúi đầu: 'Quý khách dùng cà phê nóng chứ?'",
+          "Tôi ngồi xuống chiếc ghế gỗ ở góc phòng. Trên mặt bàn đặt sẵn một tập giấy viết thư màu kem và một cây bút máy ngòi mảnh. Lúc ấy tôi vẫn chưa biết tờ giấy ấy không dùng để ghi chép thông thường.",
+        ],
+      },
+      {
+        number: 2,
+        title: "Lá thư không có tem",
+        updatedAt: "2 ngày trước",
+        content: [
+          "Khi tách cà phê nóng hổi được đặt xuống trước mặt, làn khói mỏng bốc lên mang theo hương cam thoang thoảng. Chủ quán nhẹ nhàng đẩy cây bút máy về phía tôi.",
+          "'Ở Shigure có một quy tắc nhỏ,' cô ấy nói, giọng điềm tĩnh như thể đã lặp lại câu này hàng trăm lần. 'Trong lúc cà phê còn ấm, nếu có điều gì từng muốn nói với ai đó trong quá khứ mà chưa kịp nói, cậu có thể viết xuống tờ giấy này.'",
+          "Tôi bật cười khẽ, tưởng đây chỉ là một dịch vụ thú vị của mấy quán cà phê cổ ở Tokyo. Nhưng khi nhìn thấy nét chữ trên cuốn sổ lưu niệm đặt bên cạnh — hàng chục bức thư với ngày tháng từ thập niên 90 đến tận năm ngoái — bàn tay tôi tự nhiên dừng lại.",
+          "Tôi nhấp một ngụm cà phê. Vị đắng dịu lan tỏa, rồi bỗng dưng ký ức về mùa đông năm ngoái ở Kyoto ùa về rõ mồn một: tiếng tàu Shinkansen rời ga, và câu xin lỗi tôi đã nuốt ngược vào trong lòng.",
+          "Tôi mở nắp bút máy, đặt ngòi bút xuống trang giấy kem.",
+        ],
+      },
+      {
+        number: 3,
+        title: "Tạnh mưa lúc hoàng hôn",
+        updatedAt: "5 giờ trước",
+        content: [
+          "Khi tôi viết xong dòng cuối cùng, tách cà phê trên bàn vừa vặn nguội đi. Chủ quán nhận lấy tờ giấy đã gấp gọn, đặt vào chiếc hộp gỗ sơn mài đen phía sau quầy.",
+          "'Lá thư sẽ đến đúng nơi cần đến, nhưng quá khứ sẽ không đổi khác đâu,' cô ấy mỉm cười nhẹ. 'Chỉ có lòng người hiện tại là nhẹ nhõm hơn một chút thôi.'",
+          "Bước ra khỏi tiệm, tôi ngạc nhiên nhận ra bầu trời phía tây Tokyo đã hửng nắng. Những vũng nước đọng trên mặt đường lát đá phản chiếu ánh chiều tà màu hổ phách. Tiếng tàu điện chạy ngang qua cầu vượt vang lên đều đặn, và lần đầu tiên sau cả năm trời, tôi thấy bước chân mình không còn nặng nề nữa.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "tho-san-hang-f-tang-99",
+    title: "Thợ Săn Hạng F Tỉnh Thức Ở Tầng 99",
+    author: "Kang Tae-ho",
+    translator: "Lục Đạo",
+    origin: "Hàn Quốc",
+    genre: "Hệ thống",
+    status: "Đang ra",
+    updatedAt: "1 ngày trước",
+    views: "112.0K",
+    viewsCount: 112000,
+    votes: 4150,
+    rating: 4.7,
+    coverImage: "/covers/tho-san-hang-f-tang-99.jpg",
+    coverTone: {
+      bg: "#263238",
+      accent: "#C97B63",
+      text: "#ECEFF1",
+    },
+    synopsis:
+      "Bị đồng đội bỏ rơi trong Hầm Ngục Đỏ ở Seoul để làm mồi nhử, Kang Min-jun — một thợ săn hạng F chỉ có kỹ năng khuân vác — bất ngờ kích hoạt được Giao Ước Tháp Cổ. Khi cánh cổng mở ra sau ba năm, thứ bước ra không còn là cậu thanh niên yếu ớt năm nào.",
+    chapters: [
+      {
+        number: 1,
+        title: "Tiếng cửa đá khép lại",
+        updatedAt: "5 ngày trước",
+        content: [
+          "Trong thế giới của các Thợ Săn tại Hàn Quốc, hạng F đồng nghĩa với phế vật. Không có ma lực bùng nổ, không có kỹ năng chiến đấu, công việc duy nhất của Kang Min-jun là vác balo tiếp tế nặng bốn mươi ký đi sau lưng các đội thám hiểm cấp B ở khu Gangnam.",
+          "Chuyến đi vào Hầm Ngục Đỏ cấp C hôm đó vốn chỉ là một hợp đồng dọn dẹp thông thường. Cho đến khi cánh cổng biến dị thành màu đen sẫm và con Hắc Lang chúa cấp A lao ra từ màn sương.",
+          "'Min-jun, giữ chặt cửa hông giúp bọn tôi mười giây!' Tiếng hét của đội trưởng Park vang lên, ngay sau đó là tiếng bước chân rút lui dồn dập. Cánh cửa đá dày nửa mét từ từ hạ xuống, khóa chặt lối thoát duy nhất trước mắt cậu.",
+          "Min-jun quỳ sụp xuống nền đá lạnh buốt, thanh dao găm rỉ sét trên tay run bần bật. Đúng khoảnh khắc bóng tối của con quái vật phủ xuống đỉnh đầu, một bảng thông báo màu xanh lam trong suốt bất ngờ hiện ra giữa không trung.",
+          "[Phát hiện ý chí sinh tồn vượt ngưỡng. Hệ Thống Tháp Cổ — Tầng 99 xin được liên kết với ký chủ.]",
+        ],
+      },
+      {
+        number: 2,
+        title: "Phần thưởng từ tầng cao nhất",
+        updatedAt: "3 ngày trước",
+        content: [
+          "Khác với những thợ săn thức tỉnh thông thường phải leo từ tầng 1 lên, lỗi đồng bộ không gian đã ném thẳng Min-jun vào phòng thử luyện của Tầng 99 — nơi chỉ toàn những cổ vật bị lãng quên.",
+          "Không có quái vật khổng lồ ngay trước mắt, chỉ có một bức tượng hiệp sĩ cụt tay cầm thanh đại kiếm bằng đá đen và dòng chữ khắc trên bệ: 'Nhấc được nó trong ba mươi ngày, ngươi sẽ kế thừa toàn bộ.'",
+          "Ngày đầu tiên, Min-jun không làm thanh kiếm nhúc nhích dù chỉ một milimet. Ngày thứ mười, lòng bàn tay cậu rách toạc, máu thấm đỏ chuôi đá lạnh ngắt.",
+          "Đến ngày thứ hai mươi chín, khi thanh kiếm đá phát ra tiếng 'cạch' nhẹ và nhấc bổng khỏi bệ thờ, toàn bộ chỉ số sức mạnh vốn dừng ở mức 5 suốt bốn năm của Min-jun đồng loạt nhảy vọt không ngừng.",
+        ],
+      },
+      {
+        number: 3,
+        title: "Trở lại Seoul",
+        updatedAt: "1 ngày trước",
+        content: [
+          "Ba năm sau, cánh cổng Hầm Ngục Đỏ từng bị Hiệp Hội Thợ Săn Hàn Quốc niêm phong bất ngờ rung chuyển dữ dội. Đội trực chiến đứng bên ngoài lập tức giương vũ khí, chuẩn bị tinh thần đối đầu với một đợt bùng phát ma thú.",
+          "Thế nhưng từ trong màn sáng xanh, chỉ có một người đàn ông mặc áo khoác đen sờn cũ bước ra. Cậu nhìn ánh đèn neon rực rỡ của Seoul về đêm, khẽ hít một hơi không khí lạnh.",
+          "Trên chiếc máy đo ma lực cầm tay của nhân viên trực cổng, kim chỉ số vừa chạm mức tối đa liền phát ra tiếng nổ tách nhỏ rồi tắt ngóm.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "phuong-nghich-cuu-tieu",
+    title: "Phượng Nghịch Cửu Tiêu",
+    author: "Tiêu Tương Đông Nhi",
+    translator: "Hoa Mộc Lan",
+    origin: "Trung Quốc",
     genre: "Ngôn tình",
     status: "Hoàn thành",
-    updatedAt: "4 ngày trước",
-    views: "19.4K",
+    updatedAt: "1 ngày trước",
+    views: "86.5K",
+    viewsCount: 86500,
+    votes: 3520,
+    rating: 4.8,
+    coverImage: "/covers/phuong-nghich-cuu-tieu.svg",
     coverTone: {
       bg: "#F2E2DC",
       accent: "#9E5146",
       text: "#332220",
     },
     synopsis:
-      "Thư và Minh từng là bạn cùng bàn suốt ba năm cấp ba ở thành phố biển. Mùa hè năm thi đại học, một lời hẹn chưa kịp nói thành câu đã kéo dài thành bảy năm xa cách. Gặp lại nhau ở sân bay Đà Nẵng, cả hai đều không còn là những đứa trẻ năm nào.",
+      "Kiếp trước, đích nữ Thẩm gia một lòng phò tá phu quân lên ngôi cửu ngũ, đổi lại là một chén rượu độc nơi lãnh cung. Sống lại vào năm mười lăm tuổi tại kinh thành Trường An, nàng xé bỏ hôn ước cũ, từng bước tính toán để bảo vệ gia tộc.",
     chapters: [
       {
         number: 1,
-        title: "Chuyến bay trễ giờ",
+        title: "Tỉnh dậy giữa đêm tuyết Trường An",
         updatedAt: "6 ngày trước",
         content: [
-          "Sân bay Đà Nẵng buổi chiều tháng Sáu mưa rả rích. Bảng điện tử vừa nhấp nháy dòng chữ đỏ thông báo chuyến bay về Hà Nội hoãn thêm bốn mươi phút.",
-          "Minh Thư kéo chiếc vali nhỏ ra hàng ghế gần cửa kính, định mua một ly cà phê sữa đá cho đỡ buồn ngủ. Lúc cúi xuống nhặt chiếc vé máy bay vừa rơi, một đôi giày thể thao màu xám dừng lại ngay trước mũi giày cô.",
-          "'Thư?'",
-          "Giọng nói trầm và hơi khàn ấy khiến cô khựng lại hai giây. Ngẩng đầu lên, trước mặt là Hoàng Minh — cao hơn xưa một chút, vai rộng hơn, mặc chiếc áo phông đen giản dị, tay vẫn đeo chiếc đồng hồ dây dù cũ kỹ mà cô từng thấy từ hồi lớp mười hai.",
-          "'Minh đấy à?' Thư đứng dậy, tự nhiên mỉm cười, dù trong lòng có chút gợn sóng nhẹ. 'Cậu cũng bay chuyến năm giờ à?'",
-          "'Ừ, đi công tác dưới Hội An mấy hôm. Không ngờ lại gặp cậu ở đây.' Minh nhìn đồng hồ, rồi nhìn sang quầy nước. 'Còn bốn mươi phút nữa mới lên máy bay. Cậu uống gì không, tớ mời.'",
+          "Cơn đau rát ở cuống họng do rượu độc dường như vẫn còn vương lại, nhưng khi Thẩm Thanh Y mở mắt ra, trước mặt nàng không phải bức tường ẩm mốc của lãnh cung, mà là tấm rèm lụa thêu hoa hải đường quen thuộc ở Thính Vũ Các.",
+          "Ngoài cửa sổ, tuyết đầu mùa đang rơi lả tả trên mái ngói lưu ly của Thẩm phủ. Nha hoàn thân cận Bích Đào bưng chậu nước ấm bước vào, thấy tiểu thư ngồi bật dậy liền mừng rỡ: 'Tiểu thư tỉnh rồi? Sáng nay phu nhân bảo tuyết rơi dày, không cần qua thỉnh an sớm đâu ạ.'",
+          "Thẩm Thanh Y nhìn đôi bàn tay trắng trẻo chưa từng nhuốm vết sẹo của mình, khẽ siết chặt góc chăn gấm. Nàng thật sự đã quay về năm mười lăm tuổi — ba ngày trước khi Tứ hoàng tử Tiêu Cảnh đến phủ cầu thân.",
+          "Kiếp trước, vì một câu hứa hẹn hão huyền của hắn, nàng đã dốc hết gia sản Thẩm gia và binh quyền của phụ thân để trải đường cho hắn bước lên ngai vàng. Kết cục, Thẩm gia bị gán tội mưu phản, còn nàng chết lạnh lẽo trong đêm trừ tịch.",
+          "Lần này, món nợ máu ấy, nàng sẽ đòi lại từng phân một.",
         ],
       },
       {
         number: 2,
-        title: "Ngăn bàn số 3 dãy giữa",
-        updatedAt: "5 ngày trước",
+        title: "Từ hôn trước chính đường",
+        updatedAt: "4 ngày trước",
         content: [
-          "Ngồi đối diện nhau ở góc quán nhỏ, mùi cà phê rang quyện với tiếng mưa gõ lộp bộp lên mái kính khiến khoảng thời gian bảy năm bỗng dưng thu hẹp lại.",
-          "Họ không nhắc ngay về chuyện ngày xưa. Minh hỏi thăm chuyện Thư làm biên tập viên xuất bản có vất vả không, còn Thư hỏi công việc kiến trúc sư của Minh có hay phải đi tỉnh dài ngày.",
-          "Mãi đến khi ly cà phê đã vơi nửa, Minh mới xoay nhẹ chiếc cốc giấy trên bàn, hỏi khẽ: 'Hồi đó cậu đột ngột chuyển hồ sơ vào Sài Gòn học, sao không nói với tớ một câu?'",
-          "Thư nhìn ra ngoài đường băng mờ hơi nước. Mùa hạ năm mười tám tuổi ấy, thành phố biển nóng hầm hập, nhưng sân trường lại im ắng lạ thường vì mấy cây phượng bị chặt bớt sau bão. Ngày công bố điểm chuẩn, cô đã đứng trước cổng nhà Minh gần nửa tiếng, định đưa cho cậu chiếc móc khóa mua ở hiệu sách, nhưng cuối cùng lại thấy Minh đang cười nói vui vẻ với nhóm bạn cùng lớp bên kia đường. Cô sợ mình nói ra rồi, ngay cả tình bạn cũng chẳng giữ được.",
-          "'Lúc đó tớ nghĩ mình đi sớm một chút cho quen môi trường,' Thư đáp, giọng bình thản hơn chính cô tưởng. 'Với lại ai cũng có con đường riêng mà.'",
-          "Minh nhìn cô rất lâu, ánh mắt không trách móc, chỉ có chút tiếc nuối mơ hồ: 'Hôm nhận giấy báo nhập học, tớ tìm cậu suốt cả buổi chiều. Đến nhà thì bác gái bảo cậu lên tàu đi từ sáng rồi.'",
+          "Ba ngày sau, xe ngựa của Tứ hoàng tử quả nhiên dừng trước cổng Thẩm phủ. Trong chính đường, Tiêu Cảnh mặc cẩm bào màu tím nhạt, phong thái ôn nhuận như ngọc, nói lời cầu thân khéo léo khiến ai nghe cũng phải khen ngợi.",
+          "Thẩm Thanh Y bước ra sau bức bình phong, hành lễ chuẩn mực rồi ngẩng đầu nhìn thẳng vào mắt hắn: 'Đa tạ điện hạ hậu ái. Nhưng Thanh Y bát tự xung khắc, sợ làm lỡ tiền đồ của điện hạ, xin được khước từ.'",
+          "Cả chính đường lặng ngắt như tờ. Sắc mặt Tiêu Cảnh cứng lại trong thoáng chốc, nhưng rất nhanh đã khôi phục vẻ điềm tĩnh. Hắn không ngờ vị tiểu thư vốn luôn ngưỡng mộ mình lại thay đổi thái độ nhanh đến vậy.",
         ],
       },
       {
         number: 3,
-        title: "Ghế 14B và 14C",
-        updatedAt: "4 ngày trước",
+        title: "Vị vương gia ở Bắc Cương",
+        updatedAt: "1 ngày trước",
         content: [
-          "Loa sân bay vang lên thông báo mời hành khách ra cửa lên máy bay. Cả hai cùng đứng dậy, bước song song qua dãy hành lang dài.",
-          "Lúc lên máy bay, Minh đi sau Thư hai hàng ghế. Khi Thư vừa cất vali lên khoang hành lý phía trên và ngồi xuống ghế 14B cạnh cửa sổ, Minh bước tới, nhìn tấm vé trên tay rồi chỉ sang ghế 14C ngay bên cạnh.",
-          "'Trùng hợp thật,' Minh nói, khóe môi khẽ nhếch lên. 'Hay là cậu đổi chỗ với bạn tớ?'",
-          "Thư bật cười: 'Làm gì có phép màu nào khéo thế. Chắc cậu đổi với anh ngồi cạnh tớ lúc xếp hàng chứ gì.'",
-          "Minh không chối, chỉ thắt dây an toàn rồi quay sang nhìn cô: 'Bảy năm trước tớ lỡ mất một buổi chiều rồi. Lần này bay có hơn một tiếng thôi, cho tớ ngồi cạnh nói nốt mấy chuyện còn dang dở nhé.'",
-          "Máy bay bắt đầu lăn bánh ra đường băng. Ngoài ô cửa sổ, cơn mưa chiều dần tạnh, để lộ vệt nắng cam nhạt cuối chân trời. Thư gật đầu nhẹ, lòng bỗng thấy nhẹ bẫng như mùa hạ năm nào chưa từng đi qua.",
+          "Rời khỏi chính đường, Thẩm Thanh Y đi dạo dọc hành lang phủ đầy tuyết. Ở góc vườn mai phía đông, một bóng người cao lớn mặc áo choàng lông chồn đen đang đứng ngắm hoa.",
+          "Là Trấn Bắc Vương Tiêu Mặc — người chú nhỏ của hoàng thất vừa từ biên ải trở về kinh thành báo tiệp. Kiếp trước, chỉ có mình hắn dám đứng ra nói giúp Thẩm gia một câu công đạo trước triều đình.",
+          "Thẩm Thanh Y khẽ cúi người hành lễ. Tiêu Mặc quay lại, ánh mắt sắc bén như ưng nhưng giọng nói lại trầm ấm lạ thường: 'Thẩm tiểu thư vừa từ chối một mối nhân duyên tốt đấy.'",
+          "'Mối nhân duyên tốt hay không, tự lòng Thanh Y hiểu rõ nhất,' nàng mỉm cười nhạt, ánh mắt kiên định chưa từng có.",
         ],
       },
     ],
   },
   {
-    slug: "thanh-pho-duoi-day-suong",
-    title: "Thành Phố Dưới Đáy Sương",
-    author: "Lê Minh Vũ",
-    genre: "Kỳ ảo",
+    slug: "chuyen-sinh-thanh-phap-su-hau-can",
+    title: "Chuyển Sinh Thành Pháp Sư Hậu Cần",
+    author: "Takahashi Ren",
+    translator: "Hako Team",
+    origin: "Nhật Bản",
+    genre: "Dị giới",
     status: "Đang ra",
-    updatedAt: "3 ngày trước",
-    views: "11.8K",
+    updatedAt: "2 ngày trước",
+    views: "73.1K",
+    viewsCount: 73100,
+    votes: 2890,
+    rating: 4.7,
+    coverImage: "/covers/chuyen-sinh-thanh-phap-su-hau-can.jpg",
     coverTone: {
       bg: "#343D46",
       accent: "#7E9A9A",
       text: "#F0F4F8",
     },
     synopsis:
-      "Mỗi khi sương mù dày đặc phủ kín Đà Lạt sau nửa đêm, một tuyến xe buýt không có trong lịch trình sẽ xuất hiện ở bến cũ. Những người bước lên chuyến xe ấy sẽ đi xuống một thành phố khác — nơi thời gian trôi chậm hơn mặt đất gấp mười lần.",
+      "Thay vì nhận được thánh kiếm hay ma pháp hủy diệt như các anh hùng khác, nhân viên văn phòng Sato Renji khi chuyển sinh sang dị giới chỉ được ban kỹ năng 'Bảo Trì & Hậu Cần'. Nhưng không ai ngờ, từ sửa chữa kết giới thành lũy đến pha chế dược phẩm cấp thánh, tất cả đều nằm trong tay anh.",
     chapters: [
       {
         number: 1,
-        title: "Chuyến xe lúc 0 giờ 15",
+        title: "Nghề nghiệp không ai muốn chọn",
         updatedAt: "5 ngày trước",
         content: [
-          "Khánh làm ca đêm ở một khách sạn nhỏ gần hồ Xuân Hương. Thói quen của cậu là tan ca lúc nửa đêm sẽ đi bộ qua con dốc vắng về phòng trọ ở khu Hòa Bình.",
-          "Đêm thứ Ba, sương mù xuống đặc quánh đến mức đứng cách năm bước chân đã không thấy rõ bóng đèn đường. Khi đi ngang trạm xe buýt cũ vốn đã bỏ không từ hai năm nay, Khánh bỗng thấy ánh đèn vàng ấm hắt ra từ một chiếc xe buýt sơn màu xanh rêu đang đỗ sát lề.",
-          "Trên kính trước không ghi số tuyến, chỉ có một tấm biển gỗ nhỏ viết tay: 'Xuống Đáy Sương'.",
-          "Lạ thay, cái lạnh cắt da của đêm cao nguyên dường như không chạm tới chỗ chiếc xe đậu. Cửa xe khẽ mở, người tài xế đội mũ lưỡi trai cũ quay sang nhìn Khánh, giọng ôn tồn: 'Lên không cháu? Sương dày thế này đi bộ dễ lạc lắm.'",
-          "Không hiểu sao, đôi chân mỏi nhừ sau ca trực tám tiếng tự động bước lên bậc xe. Giá vé không tính bằng tiền — bác tài xế chỉ đưa cho Khánh một mảnh lá thông khô và bảo: 'Giữ kỹ, lát quay về thì đưa lại cho chú.'",
+          "Buổi lễ triệu hồi tại vương quốc Eldoria diễn ra long trọng dưới mái vòm nhà thờ lớn. Bốn người bạn cùng chuyển sinh với tôi lần lượt nhận được danh hiệu Kiếm Thánh, Đại Pháp Sư Hỏa Hệ và Thánh Nữ Trị Liệu.",
+          "Khi đến lượt tôi đặt tay lên quả cầu thủy tinh, ánh sáng chỉ lóe lên một màu xám nhạt. Vị tổng giám mục nhíu mày nhìn dòng chữ hiện ra: 'Kỹ Sư Hậu Cần'.",
+          "Trong thế giới kiếm và ma pháp, hậu cần đồng nghĩa với việc ngồi ở doanh trại đếm lương thực và vá áo giáp. Chỉ sau hai ngày, tôi được nhà vua lịch sự 'cấp' cho một căn nhà kho cũ ở thị trấn biên giới phía nam để tự lo liệu.",
+          "Nhưng với một người từng làm quản lý vận hành suốt tám năm ở Tokyo như tôi, điều đầu tiên tôi nhìn thấy khi bước vào căn kho cũ nát ấy không phải là sự thảm hại — mà là hàng loạt quy trình lãng phí có thể tối ưu ngay lập tức.",
         ],
       },
       {
         number: 2,
-        title: "Phố đèn lồng và đồng hồ chạy ngược",
+        title: "Nồi súp hồi phục ma lực",
         updatedAt: "3 ngày trước",
         content: [
-          "Xe chạy xuống dốc chừng mười phút thì lớp sương mù trắng đục bỗng tách ra hai bên như bức rèm nhung. Trước mắt Khánh hiện ra một thị trấn lát đá cuội, hai bên đường thắp đầy đèn lồng giấy dầu tỏa ánh sáng dịu như nắng thu.",
-          "Không có tiếng còi xe, chỉ có tiếng nước chảy róc rách dưới những cây cầu gỗ nhỏ và tiếng chuông gió bằng đồng kêu lanh canh trong gió nhẹ.",
-          "Khánh bước xuống ở bến giữa chợ đêm. Những người đi lại trên phố mặc đủ kiểu trang phục — có người mặc áo dài cổ đứng từ thế kỷ trước, có người mặc áo khoác dạ kiểu thập niên 90, lại có cả những cô cậu sinh viên đeo tai nghe giống hệt thời nay.",
-          "Một bà cụ bán bánh ống nóng hổi bên vệ đường mỉm cười đưa cho Khánh một chiếc bánh còn bốc khói: 'Người mới xuống lần đầu à? Ở đây người ta hay xuống để tìm lại những thứ mình đánh rơi trên mặt đất: một câu nói lỡ, một giấc mơ bỏ dở, hay chỉ là một đêm ngủ ngon.'",
-          "Khánh nhìn chiếc đồng hồ đeo tay của mình. Kim giây vẫn chạy, nhưng dường như mỗi nhịp tích tắc kéo dài bằng cả một hơi thở sâu.",
+          "Nhờ kỹ năng 'Phân Tích Vật Liệu' đi kèm nghề hậu cần, tôi phát hiện loại cỏ dại mọc đầy quanh tường thành biên giới thực chất là thành phần chính bị thiếu trong công thức thuốc hồi ma lực cao cấp.",
+          "Tôi thử nấu một nồi thảo dược theo tỷ lệ chuẩn xác bằng chiếc vạc đồng cũ. Kết quả: không cần bình thủy tinh đắt đỏ, chỉ một chén súp thảo dược nóng hổi cũng giúp đội kỵ binh tuần tra hồi phục toàn bộ thể lực trong năm phút.",
+          "Sáng hôm sau, hàng dài lính đánh thuê đã đứng xếp hàng trước cửa kho của tôi từ lúc trời chưa sáng.",
+        ],
+      },
+      {
+        number: 3,
+        title: "Bức tường thành không thể phá vỡ",
+        updatedAt: "2 ngày trước",
+        content: [
+          "Cuối tháng đó, đợt tấn công của quái vật rừng sâu ập đến thị trấn biên giới sớm hơn dự kiến một tuần. Trong lúc chỉ huy thành đang lo lắng vì bức tường đá phía đông đã nứt toác từ lâu, tôi lặng lẽ kích hoạt kỹ năng 'Gia Cố Kết Cấu'.",
+          "Toàn bộ bức tường cũ bỗng phát ra ánh sáng bạc dịu nhẹ, từng vết nứt khép lại nhanh chóng, độ bền tăng gấp năm lần bình thường. Đám ma thú lao vào chỉ để lại tiếng va chạm nặng nề rồi bật ngược trở ra.",
         ],
       },
     ],
   },
   {
-    slug: "ngoi-nha-cuoi-vuon-nhan",
-    title: "Ngôi Nhà Cuối Vườn Nhãn",
-    author: "Hoàng Lan",
-    genre: "Kinh dị",
+    slug: "an-mang-chuyen-tau-shinkansen-dem",
+    title: "Án Mạng Trên Chuyến Tàu Shinkansen Đêm",
+    author: "Kurosawa Shinji",
+    translator: "Mực Tím",
+    origin: "Nhật Bản",
+    genre: "Trinh thám",
     status: "Hoàn thành",
-    updatedAt: "1 tuần trước",
-    views: "23.5K",
+    updatedAt: "3 ngày trước",
+    views: "64.8K",
+    viewsCount: 64800,
+    votes: 2640,
+    rating: 4.8,
+    coverImage: "/covers/an-mang-chuyen-tau-shinkansen-dem.svg",
     coverTone: {
       bg: "#23201E",
       accent: "#A6634B",
       text: "#EAE4DC",
     },
     synopsis:
-      "Về quê ăn giỗ ông nội, Nam được giao nhiệm vụ dọn dẹp gian nhà ngang bỏ khóa suốt mười năm ở cuối vườn nhãn. Trên xà nhà bằng gỗ lim, cậu tìm thấy một chiếc hộp thiếc đựng bảy bức ảnh cũ — tất cả đều chụp cùng một góc sân, nhưng bóng người đứng ở cửa sổ lại mỗi lúc một gần hơn.",
+      "Chuyến tàu cao tốc cuối cùng từ Tokyo đi Kyoto gặp sự cố tuyết lở phải dừng khẩn cấp giữa đường hầm. Khi đèn toa số 7 bật sáng trở lại sau ba phút mất điện, một vị giáo sư đại học nổi tiếng đã tử vong trong khoang riêng khóa trái từ bên trong.",
     chapters: [
       {
         number: 1,
-        title: "Chìa khóa đồng bị rỉ",
-        updatedAt: "9 ngày trước",
+        title: "Ba phút trong đường hầm tối",
+        updatedAt: "7 ngày trước",
         content: [
-          "Làng tôi nằm ven sông Đáy, nhà nào cũng có một khoảng vườn rộng trồng nhãn lồng. Gian nhà ngang của ông nội nằm tách biệt ở cuối vườn, lưng quay ra bờ ao bèo tấm phủ kín.",
-          "Từ ngày tôi lên lớp năm, chú út chuyển ra thành phố, gian nhà đó khóa cửa im ỉm. Người lớn trong nhà dặn lũ trẻ không được bén mảng ra đấy chơi vì 'nhà cũ dễ sập, lại nhiều rắn rết'. Nhưng ai cũng biết, tối tối đi ngang qua vườn nhãn, thỉnh thoảng vẫn nghe tiếng chốt cửa gỗ cọt kẹt như có người đẩy nhẹ từ bên trong.",
-          "Chiều hai mươi chín Tết năm nay, bố tôi bị đau lưng nên sai tôi cầm chùm chìa khóa đồng ra mở cửa gian nhà ngang để quét mạng nhện, lấy mấy bộ bàn ghế gỗ cũ ra dùng.",
-          "Ổ khóa đồng rỉ xanh bám chặt, tôi phải nhỏ dầu hỏa rồi vặn mạnh hai lần mới bật ra. Cánh cửa gỗ lim mở hé, một luồng khí lạnh ẩm mốc xộc thẳng ra ngoài, mang theo mùi hương trầm cũ kỹ lẫn mùi bùn ao.",
-          "Ánh nắng chiều yếu ớt rọi vào nền gạch Bát Tràng phủ bụi dày. Điều đầu tiên khiến tôi khựng lại là trên nền bụi ấy... có một hàng dấu chân trần nhỏ xíu đi từ giữa nhà thẳng vào góc buồng tối.",
+          "Tuyến Tokaido Shinkansen đêm cuối năm chật kín hành khách về quê đón lễ. Thanh tra Kenji Sato ngồi ở toa số 6, tranh thủ chợp mắt sau một tuần tăng ca liên tục ở sở cảnh sát Tokyo.",
+          "Đúng 23 giờ 14 phút, con tàu bất ngờ giảm tốc độ đột ngột rồi dừng hẳn bên trong đường hầm vùng Shizuoka. Hệ thống đèn chính vụt tắt, chỉ còn ánh đèn khẩn cấp màu hổ phách hắt lên những khuôn mặt ngơ ngác.",
+          "Ba phút sau, điện lưới được khôi phục. Nhưng ngay lập tức, tiếng hét thất thanh của cô tiếp viên vang lên từ toa số 7 — toa hạng nhất có các khoang riêng.",
+          "Khi Kenji chạy sang, trước mắt anh là cửa khoang 7B bị khóa chốt trong. Qua ô kính nhỏ, giáo sư lịch sử Hayashi gục mặt xuống bàn làm việc, bên cạnh là tách trà xanh đã đổ tràn.",
         ],
       },
       {
         number: 2,
-        title: "Bảy tấm ảnh trong hộp thiếc",
-        updatedAt: "8 ngày trước",
+        title: "Chiếc vé tàu không có chủ",
+        updatedAt: "5 ngày trước",
         content: [
-          "Tôi tự trấn an rằng chắc là dấu chân mèo hoang hoặc chuột cống, dù rõ ràng kích thước dấu chân ấy giống bàn chân một đứa trẻ chừng sáu bảy tuổi.",
-          "Trong lúc quét mạng nhện trên xà nhà, đầu cán chổi chạm phải một vật cứng bằng kim loại giấu sau thanh kèo gỗ. Một chiếc hộp thiếc đựng bánh quy kiểu cũ rơi xuống nền đất, nắp bật tung.",
-          "Bên trong không có vàng bạc gì, chỉ có bảy tấm ảnh đen trắng khổ nhỏ, viền răng cưa đã ngả màu ố vàng.",
-          "Tôi nhặt lên xem từng tấm. Cả bảy tấm đều chụp mặt tiền gian nhà ngang này, chụp từ phía gốc nhãn lớn ngoài sân. Ở tấm đầu tiên, khung cửa sổ gỗ bên trái đóng kín. Sang tấm thứ hai, cửa sổ hé mở, thấp thoáng bóng một người mặc áo bà ba tối màu đứng bên trong.",
-          "Đến tấm thứ năm, thứ sáu, bóng người đó không còn đứng trong nhà nữa, mà đã đứng ngay bậc thềm cửa chính, đầu hơi nghiêng nhìn thẳng vào ống kính. Còn ở tấm thứ bảy — tấm cuối cùng — bậc thềm trống không, chỉ có một bàn tay gầy guộc đặt hờ lên vai người chụp ảnh ở góc dưới bên phải khung hình.",
+          "Nhờ có thẻ cảnh sát, Kenji cùng trưởng tàu phá khóa vào khoang 7B. Cửa sổ kính cường lực của tàu Shinkansen không thể mở từ bên ngoài lẫn bên trong. Chốt cửa cũng là loại gạt cơ học chỉ đóng được khi người ở phía trong.",
+          "Một căn phòng kín hoàn hảo giữa con tàu đang chạy với vận tốc gần ba trăm cây số giờ.",
+          "Khi kiểm tra túi áo nạn nhân, Kenji tìm thấy một mẩu giấy ghi chú nhàu nát với dãy số kỳ lạ: '19:45 — Sân ga số 14'. Và điều kỳ lạ hơn: trên giá hành lý chỉ có một chiếc cặp da nhỏ, hoàn toàn không có hành lý ký gửi dù giáo sư định ở lại Kyoto suốt một tuần.",
         ],
       },
       {
         number: 3,
-        title: "Tiếng gọi ngoài bờ ao",
-        updatedAt: "1 tuần trước",
+        title: "Ánh sáng nơi ga Kyoto",
+        updatedAt: "3 ngày trước",
         content: [
-          "Tay tôi lạnh toát. Ngoài vườn, gió bấc thổi qua tán nhãn rào rạt, trời bắt đầu sập tối nhanh hơn bình thường.",
-          "Tôi vội vã nhét bảy tấm ảnh vào hộp thiếc, định đóng cửa chạy thẳng lên nhà trên thì sau lưng bỗng vang lên tiếng nước khuấy nhẹ dưới bờ ao.",
-          "'Anh Nam ơi...' Giọng nói non nớt vang lên từ phía cửa sổ gian buồng tối, rõ mồn một như ngay sát mang tai.",
-          "Tôi không dám quay đầu lại, một mạch lao ra sân, đóng sầm cánh cửa gỗ lim lại rồi bấm vội ổ khóa đồng. Lúc chạy băng qua vườn nhãn lên tới sân gạch nhà trên, bố tôi đang ngồi chẻ lạt ngoài hiên ngẩng lên hỏi: 'Sao mặt mày cắt không còn giọt máu thế kia?'",
-          "Tôi chìa chiếc hộp thiếc ra. Bố tôi cầm lấy, mở nắp nhìn thoáng qua bảy tấm ảnh rồi thở dài một hơi rất nặng. Ông bảo đó là ảnh chú út chụp hồi còn trẻ, trước khi ngôi nhà này được bán lại cho ông nội tôi. Người trong ảnh là đứa con gái út của chủ cũ, mất vì đuối nước ở cái ao sau vườn từ hơn bốn mươi năm trước.",
-          "Sáng mùng Một Tết, bố tôi mời thầy về làm lễ hóa giải và lấp hẳn cái ao bèo phía sau, dựng một ban thờ nhỏ hướng ra sông. Từ bận đó trở đi, đi qua vườn nhãn vào ban đêm, không còn ai nghe thấy tiếng chốt cửa cọt kẹt nữa.",
+          "Manh mối cuối cùng nằm ở chính chiếc tách trà gốm sứ trên bàn. Không phải chất độc được bỏ vào khi mất điện, mà là một cơ chế hẹn giờ đơn giản lợi dụng sự thay đổi áp suất khi tàu chui vào đường hầm dài.",
+          "Khi con tàu lăn bánh vào ga Kyoto lúc bình minh, Kenji đã có đủ bằng chứng để giữ chân vị trợ lý trẻ tuổi đang ngồi lặng lẽ ở toa cuối cùng — người duy nhất biết rõ thói quen uống trà của giáo sư vào đúng 23 giờ mỗi đêm.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mat-thu-pho-suong-mu",
+    title: "Mật Thư Phố Sương Mù",
+    author: "Ái Tiềm Thủy Đích Ô Tặc",
+    translator: "Cú Đêm",
+    origin: "Trung Quốc",
+    genre: "Huyền huyễn",
+    status: "Đang ra",
+    updatedAt: "6 giờ trước",
+    views: "105.6K",
+    viewsCount: 105600,
+    votes: 4310,
+    rating: 4.9,
+    coverImage: "/covers/mat-thu-pho-suong-mu.jpg",
+    coverTone: {
+      bg: "#2B2638",
+      accent: "#B89B5E",
+      text: "#F3EFEA",
+    },
+    synopsis:
+      "Trong kỷ nguyên hơi nước và những cổ máy cơ khí khổng lồ, Arthur — một ký giả trẻ chuyên viết mục tin vặt ở thành phố cảng Backlund — vô tình giải mã được bức mật thư cổ của hội kín. Từ giây phút đó, ranh giới giữa thế giới thực và thế giới siêu phàm dần sụp đổ.",
+    chapters: [
+      {
+        number: 1,
+        title: "Ánh trăng đỏ sau lớp sương than",
+        updatedAt: "4 ngày trước",
+        content: [
+          "Khói than đá ở thành phố Backlund dày đặc đến mức người dân hiếm khi thấy được bầu trời xanh. Buổi tối, ánh trăng màu đỏ thẫm xuyên qua màn sương mù vàng đục, hắt lên những ngọn đèn khí đốt dọc đại lộ Queen.",
+          "Arthur đóng cửa căn phòng trọ nhỏ ở tầng áp mái, bật ngọn đèn dầu rồi lấy từ trong túi áo khoác ra một trang giấy da dê cũ mua được ở chợ đồ cũ phía đông.",
+          "Trên trang giấy là những ký tự cổ không thuộc bất kỳ ngôn ngữ hiện đại nào của đế quốc Loen. Thế nhưng khi ánh trăng đỏ rọi qua khe cửa sổ chạm vào mặt giấy, các đường nét bỗng sắp xếp lại thành một câu ngắn ngủi:",
+          "'Uống ma dược Chiêm Bốc Gia vào lúc nửa đêm, ngươi sẽ nghe thấy tiếng thì thầm của những vì sao.'",
+        ],
+      },
+      {
+        number: 2,
+        title: "Hội nghị trong sương xám",
+        updatedAt: "2 ngày trước",
+        content: [
+          "Sau nghi thức kỳ lạ trong đêm mưa, ý thức của Arthur bị kéo vào một không gian vô tận ngập tràn sương mù màu xám bạc. Giữa không gian ấy đặt một chiếc bàn dài bằng đá cổ xưa.",
+          "Không chỉ có mình cậu. Hai bóng người mờ ảo khác cũng vừa xuất hiện ở đầu bàn bên kia, giọng nói vọng lại qua lớp sương như phát ra từ một nơi rất xa xăm.",
+          "'Chào mừng đến với Hội Kín Tĩnh Lặng,' Arthur cố giữ giọng trầm ổn để không lộ vẻ hoảng hốt của một phóng viên bình thường.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "tiem-sach-thoi-khong-thuong-hai",
+    title: "Tiệm Sách Thời Không Thượng Hải",
+    author: "Lão Ưng Cật Tiểu Kê",
+    translator: "Mây Trắng",
+    origin: "Trung Quốc",
+    genre: "Đô thị",
+    status: "Đang ra",
+    updatedAt: "3 ngày trước",
+    views: "58.9K",
+    viewsCount: 58900,
+    votes: 2150,
+    rating: 4.6,
+    coverImage: "/covers/tiem-sach-thoi-khong-thuong-hai.svg",
+    coverTone: {
+      bg: "#3A332C",
+      accent: "#D19A66",
+      text: "#F5F0E6",
+    },
+    synopsis:
+      "Thừa kế một tiệm sách cũ vắng khách ở khu phố cổ Thượng Hải, Trần Mặc phát hiện tầng hầm của tiệm kết nối với kho tri thức của nhiều thế giới khác nhau. Từ một chủ tiệm nghèo túng, anh dần trở thành người nắm giữ những bí mật khiến cả giới thượng lưu phải tìm đến.",
+    chapters: [
+      {
+        number: 1,
+        title: "Cánh cửa gỗ ở tầng hầm",
+        updatedAt: "5 ngày trước",
+        content: [
+          "Tiền thuê mặt bằng ở Thượng Hải mỗi năm một tăng, trong khi số người còn giữ thói quen mua sách giấy ở con phố cũ này ngày càng ít đi. Trần Mặc ngồi sau quầy thu ngân, nhìn bảng doanh thu tháng chỉ vỏn vẹn vài trăm tệ mà thở dài.",
+          "Đêm đó, khi xuống tầng hầm dọn dẹp đống thùng carton ẩm mốc, cậu phát hiện phía sau giá sách bằng sắt rỉ là một cánh cửa gỗ lim chạm khắc hình đồng hồ cát chưa từng thấy bao giờ.",
+          "Vừa đẩy cửa bước vào, trước mắt Trần Mặc không phải bức tường gạch, mà là một hành lang thư viện kéo dài vô tận với hàng triệu cuốn sách phát sáng dịu nhẹ.",
+        ],
+      },
+      {
+        number: 2,
+        title: "Vị khách đầu tiên lúc nửa đêm",
+        updatedAt: "3 ngày trước",
+        content: [
+          "Sáng hôm sau, Trần Mặc thử đặt một cuốn sách mỏng lấy từ thư viện tầng hầm lên kệ trưng bày ở quầy chính. Bìa sách không có tên tác giả, chỉ ghi vẻn vẹn bốn chữ 'Thảo Mộc Y Kinh'.",
+          "Đúng mười giờ tối, khi cậu chuẩn bị kéo cửa cuốn đóng tiệm, một chiếc xe hơi đen bóng dừng lại trước cửa. Người bước xuống là một bác sĩ ngoại khoa nổi tiếng của bệnh viện trung tâm, ánh mắt lộ rõ vẻ khẩn thiết.",
         ],
       },
     ],

@@ -18,18 +18,26 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Góc Truyện — Đọc truyện chữ nhẹ nhàng, dễ nhìn",
+  title: "Ổ của Bờ — Truyện dịch Trung, Nhật, Hàn mới mỗi ngày",
   description:
-    "Trang đọc truyện chữ đơn giản, giao diện sạch sẽ, cỡ chữ tùy chỉnh dễ đọc trên điện thoại và máy tính.",
+    "Đọc truyện dịch Trung Quốc, Nhật Bản, Hàn Quốc với giao diện trẻ trung, rõ nét, hỗ trợ sáng tối và tùy chỉnh đọc linh hoạt.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
+      suppressHydrationWarning
       className={`${beVietnamPro.variable} ${lora.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#faf8f4] text-[#1f1d1a] selection:bg-[#245949]/15 selection:text-[#1f1d1a]">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('goctruyen_site_theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--bg-paper)] text-[var(--text-main)] selection:bg-[#2563eb]/20 transition-colors duration-150">
         {children}
       </body>
     </html>

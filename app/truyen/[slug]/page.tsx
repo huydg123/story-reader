@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { BookCover } from "@/components/BookCover";
 import { StoryActions } from "@/components/StoryActions";
 import { ChapterList } from "@/components/ChapterList";
+import { CommentsSection } from "@/components/CommentsSection";
 
 export function generateStaticParams() {
   return getAllStories().map((story) => ({
@@ -22,10 +23,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = getStoryBySlug(slug);
   if (!story) {
-    return { title: "Không tìm thấy truyện — Góc Truyện" };
+    return { title: "Không tìm thấy truyện — Ổ của Bờ" };
   }
   return {
-    title: `${story.title} — ${story.author} | Góc Truyện`,
+    title: `${story.title} — ${story.author} | Ổ của Bờ`,
     description: story.synopsis,
   };
 }
@@ -50,47 +51,76 @@ export default async function StoryDetailPage({
 
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {/* Breadcrumb */}
-        <nav aria-label="Đường dẫn" className="text-xs text-[#6b655c] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#1f1d1a] transition-colors">
+        <nav
+          aria-label="Đường dẫn"
+          className="text-xs text-[var(--text-muted)] flex items-center gap-2"
+        >
+          <Link href="/" className="hover:text-[var(--text-main)] transition-colors">
             Trang chủ
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-[#1f1d1a] font-medium truncate">
+          <Link
+            href={`/?theloai=${encodeURIComponent(story.genre)}`}
+            className="hover:text-[var(--text-main)] transition-colors"
+          >
+            {story.genre}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-[var(--text-main)] font-medium truncate">
             {story.title}
           </span>
         </nav>
 
         {/* Book Header */}
-        <section className="bg-white border border-[#e6e0d4] rounded-lg p-5 sm:p-7 flex flex-col sm:flex-row gap-6">
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-warm)] rounded-lg p-5 sm:p-7 flex flex-col sm:flex-row gap-6">
           <div className="mx-auto sm:mx-0">
             <BookCover story={story} size="lg" />
           </div>
 
           <div className="flex-1 min-w-0 space-y-3">
             <div>
-              <span
-                className={`inline-block px-2.5 py-0.5 rounded text-xs font-medium ${
-                  story.status === "Hoàn thành"
-                    ? "bg-[#245949]/10 text-[#245949]"
-                    : "bg-[#f2efe8] text-[#57524b]"
-                }`}
-              >
-                {story.status}
-              </span>
-              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1f1d1a] mt-2 leading-tight">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded text-xs font-medium ${
+                    story.status === "Hoàn thành"
+                      ? "bg-[var(--accent)]/12 text-[var(--accent)]"
+                      : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
+                  }`}
+                >
+                  {story.status}
+                </span>
+                <span className="inline-block px-2.5 py-0.5 rounded text-xs font-medium bg-[var(--bg-subtle)] text-[var(--text-main)]">
+                  {story.origin}
+                </span>
+                <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                  ★ {story.rating.toFixed(1)} ({story.votes.toLocaleString("vi-VN")} đề cử)
+                </span>
+              </div>
+
+              <h1 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-main)] mt-2 leading-tight">
                 {story.title}
               </h1>
-              <p className="text-sm text-[#6b655c] mt-1">
-                Tác giả: <span className="text-[#1f1d1a] font-medium">{story.author}</span> · Thể loại:{" "}
-                <span className="text-[#1f1d1a] font-medium">{story.genre}</span>
+              <p className="text-sm text-[var(--text-muted)] mt-1">
+                Tác giả:{" "}
+                <span className="text-[var(--text-main)] font-medium">
+                  {story.author}
+                </span>{" "}
+                · Nhóm dịch:{" "}
+                <span className="text-[var(--text-main)] font-medium">
+                  {story.translator}
+                </span>{" "}
+                · Thể loại:{" "}
+                <span className="text-[var(--text-main)] font-medium">
+                  {story.genre}
+                </span>
               </p>
             </div>
 
-            <p className="text-sm sm:text-base text-[#3b3731] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--text-main)]/85 leading-relaxed">
               {story.synopsis}
             </p>
 
-            <div className="text-xs text-[#6b655c] flex flex-wrap gap-x-4 gap-y-1">
+            <div className="text-xs text-[var(--text-muted)] flex flex-wrap gap-x-4 gap-y-1">
               <span>{story.chapters.length} chương</span>
               <span>{story.views} lượt đọc</span>
               <span>Cập nhật {story.updatedAt}</span>
@@ -102,6 +132,9 @@ export default async function StoryDetailPage({
 
         {/* Chapter List */}
         <ChapterList slug={story.slug} chapters={story.chapters} />
+
+        {/* Comments */}
+        <CommentsSection slug={story.slug} />
       </main>
 
       <SiteFooter />

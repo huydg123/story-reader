@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Chapter, Story } from "@/lib/stories";
+import { CommentsSection } from "@/components/CommentsSection";
 import {
   DEFAULT_READER_SETTINGS,
   loadReaderSettings,
@@ -408,6 +409,15 @@ export function ChapterReader({
         <p className={`text-center text-xs mt-4 hidden sm:block ${t.muted}`}>
           Mẹo: Dùng phím mũi tên ← / → trên bàn phím để chuyển chương nhanh.
         </p>
+
+        {/* Chapter Comments */}
+        <div className="mt-10">
+          <CommentsSection
+            slug={story.slug}
+            chapterNumber={chapter.number}
+            variant="reader"
+          />
+        </div>
       </main>
     </div>
   );

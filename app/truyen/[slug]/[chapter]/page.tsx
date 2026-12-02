@@ -27,7 +27,7 @@ export async function generateMetadata({
   const chapter = story ? getChapterByNumber(story, chapterNum) : undefined;
 
   if (!story || !chapter) {
-    return { title: "Không tìm thấy chương — Góc Truyện" };
+    return { title: "Không tìm thấy chương — Ổ của Bờ" };
   }
 
   return {

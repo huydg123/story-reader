@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="60%" stop-color="#4b657c"/>
+      <stop offset="100%" stop-color="#1e2936"/>
+    </linearGradient>
+    <radialGradient id="win2" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#ffd28a"/>
+      <stop offset="70%" stop-color="#e89b48"/>
+      <stop offset="100%" stop-color="#8a4f24"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#sky2)"/>
+  <!-- Cafe building -->
+  <rect x="28" y="90" width="184" height="210" rx="4" fill="#3a2c24"/>
+  <path d="M18 92 L120 64 L222 92 Z" fill="#271d18"/>
+  <!-- Warm glowing cafe window -->
+  <rect x="46" y="132" width="102" height="96" rx="4" fill="url(#win2)"/>
+  <line x1="97" y1="132" x2="97" y2="228" stroke="#3a2c24" stroke-width="4"/>
+  <line x1="46" y1="180" x2="148" y2="180" stroke="#3a2c24" stroke-width="4"/>
+  <!-- Warm reflection on wet street -->
+  <rect y="295" width="240" height="65" fill="#18222d"/>
+  <ellipse cx="97" cy="322" rx="58" ry="14" fill="#f5b867" opacity="0.28"/>
+  <!-- Girl with umbrella -->
+  <g transform="translate(132,165)">
+    <!-- Umbrella -->
+    <path d="M-8 34 C4 8 44 8 56 34 Z" fill="#e06d53"/>
+    <line x1="24" y1="34" x2="24" y2="72" stroke="#1e1e1e" stroke-width="2"/>
+    <!-- Coat & skirt -->
+    <path d="M14 54 L34 54 L40 105 L8 105 Z" fill="#f2ebe1"/>
+    <path d="M12 105 L36 105 L38 118 L10 118 Z" fill="#35495e"/>
+    <!-- Head & hair -->
+    <circle cx="24" cy="44" r="8" fill="#f7dec8"/>
+    <path d="M16 44 C16 34 32 34 32 46 L34 56 L14 56 Z" fill="#2b211b"/>
+    <!-- Legs -->
+    <line x1="19" y1="118" x2="19" y2="136" stroke="#f7dec8" stroke-width="3"/>
+    <line x1="29" y1="118" x2="29" y2="136" stroke="#f7dec8" stroke-width="3"/>
+  </g>
+  <!-- Rain streaks -->
+  <g stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round">
+    <line x1="30" y1="20" x2="22" y2="48"/>
+    <line x1="88" y1="40" x2="80" y2="68"/>
+    <line x1="160" y1="18" x2="152" y2="46"/>
+    <line x1="210" y1="55" x2="202" y2="83"/>
+    <line x1="45" y1="240" x2="37" y2="268"/>
+    <line x1="195" y1="230" x2="187" y2="258"/>
+  </g>
+</svg>

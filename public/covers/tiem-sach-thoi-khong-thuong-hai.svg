@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221c18"/>
+      <stop offset="60%" stop-color="#3a3028"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </linearGradient>
+    <radialGradient id="portal8" cx="0.5" cy="0.45" r="0.45">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3a3028" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#bg8)"/>
+  <!-- Bookshelves on sides -->
+  <rect x="8" y="30" width="38" height="280" fill="#29211c"/>
+  <rect x="194" y="30" width="38" height="280" fill="#29211c"/>
+  <!-- Glowing doorway portal -->
+  <path d="M62 290 L62 110 C62 72 178 72 178 110 L178 290 Z" fill="url(#portal8)"/>
+  <path d="M62 290 L62 110 C62 72 178 72 178 110 L178 290" stroke="#d97706" stroke-width="4" fill="none"/>
+  <!-- Floating books inside portal -->
+  <rect x="86" y="120" width="16" height="22" rx="2" fill="#fef3c7" transform="rotate(-12 86 120)"/>
+  <rect x="138" y="138" width="16" height="22" rx="2" fill="#fde68a" transform="rotate(15 138 138)"/>
+  <!-- Floor -->
+  <rect y="290" width="240" height="70" fill="#14100d"/>
+  <!-- Young bookstore owner -->
+  <g transform="translate(88,168)">
+    <path d="M18 36 L46 36 L52 130 L12 130 Z" fill="#1e293b"/>
+    <circle cx="32" cy="22" r="9.5" fill="#f3d9c3"/>
+    <path d="M22 20 C22 11 42 11 42 20 C37 16 27 16 22 20 Z" fill="#111827"/>
+  </g>
+</svg>
