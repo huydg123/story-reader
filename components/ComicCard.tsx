@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { Clock, Eye } from "lucide-react";
 import type { Story } from "@/lib/stories";
 import type { ReadingProgress } from "@/lib/storage";
 import { BookCover } from "@/components/BookCover";
@@ -32,6 +32,14 @@ export function ComicCard({ story, progress }: ComicCardProps) {
         >
           {story.status === "Hoàn thành" ? "Hoàn thành" : "Đang ra"}
         </span>
+
+        {/* Views overlay */}
+        <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-end text-white text-xs font-medium">
+          <span className="inline-flex items-center gap-1">
+            <Eye className="w-3.5 h-3.5" />
+            {story.views}
+          </span>
+        </div>
       </Link>
 
       <div className="pt-2.5 flex flex-col flex-1">

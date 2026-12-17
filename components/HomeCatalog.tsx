@@ -141,13 +141,16 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
         <div className="lg:col-span-9 space-y-9">
           {/* Continue Reading (if any) */}
           {recentReads.length > 0 && (
-            <section aria-labelledby="continue-reading-heading" className="space-y-3.5">
+            <section
+              aria-labelledby="continue-reading-heading"
+              className="space-y-3.5"
+            >
               <div className="flex items-center justify-between">
                 <h2
                   id="continue-reading-heading"
                   className="font-sans font-bold text-lg sm:text-xl text-[var(--text-main)]"
                 >
-                  Đang đọc dở
+                  Đang đọc
                 </h2>
                 <Link
                   href="/tu-sach"
