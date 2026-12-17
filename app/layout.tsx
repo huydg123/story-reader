@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Lora, Sriracha } from "next/font/google";
+import { Lexend, Lora, Sriracha } from "next/font/google";
 import "./globals.css";
 
-const beVietnamPro = Be_Vietnam_Pro({
-  variable: "--font-be-vietnam",
+const lexend = Lexend({
+  variable: "--font-sans-main",
   subsets: ["vietnamese", "latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${beVietnamPro.variable} ${lora.variable} ${sriracha.variable} h-full antialiased`}
+      className={`${lexend.variable} ${lora.variable} ${sriracha.variable} h-full antialiased`}
     >
       <head>
         <script
