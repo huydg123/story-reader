@@ -24,7 +24,7 @@ export interface Story {
   translator: string;
   origin: Origin;
   genre: Genre;
-  status: "Hoàn thành" | "Đang ra";
+  status: "Hoàn thành" | "Đang cập nhật";
   updatedAt: string;
   views: string;
   viewsCount: number;
@@ -179,7 +179,7 @@ export const STORIES: Story[] = [
     translator: "Lục Đạo",
     origin: "Hàn Quốc",
     genre: "Hệ thống",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "1 ngày trước",
     views: "112.0K",
     viewsCount: 112000,
@@ -293,7 +293,7 @@ export const STORIES: Story[] = [
     translator: "Hako Team",
     origin: "Nhật Bản",
     genre: "Dị giới",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "2 ngày trước",
     views: "73.1K",
     viewsCount: 73100,
@@ -401,7 +401,7 @@ export const STORIES: Story[] = [
     translator: "Cú Đêm",
     origin: "Trung Quốc",
     genre: "Huyền huyễn",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "6 giờ trước",
     views: "105.6K",
     viewsCount: 105600,
@@ -446,7 +446,7 @@ export const STORIES: Story[] = [
     translator: "Mây Trắng",
     origin: "Trung Quốc",
     genre: "Đô thị",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "3 ngày trước",
     views: "58.9K",
     viewsCount: 58900,
@@ -566,7 +566,7 @@ export const STORIES: Story[] = [
     translator: "Cú Đêm",
     origin: "Hàn Quốc",
     genre: "Hệ thống",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "10 giờ trước",
     views: "101.2K",
     viewsCount: 101200,
@@ -677,7 +677,7 @@ export const STORIES: Story[] = [
     translator: "Mây Trắng",
     origin: "Trung Quốc",
     genre: "Tiên hiệp",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "12 giờ trước",
     views: "97.6K",
     viewsCount: 97600,
@@ -713,7 +713,7 @@ export const STORIES: Story[] = [
     translator: "Lục Đạo",
     origin: "Hàn Quốc",
     genre: "Đô thị",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "2 ngày trước",
     views: "55.3K",
     viewsCount: 55300,
@@ -749,7 +749,7 @@ export const STORIES: Story[] = [
     translator: "Hako Team",
     origin: "Nhật Bản",
     genre: "Dị giới",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "1 ngày trước",
     views: "69.2K",
     viewsCount: 69200,
@@ -821,7 +821,7 @@ export const STORIES: Story[] = [
     translator: "Cú Đêm",
     origin: "Hàn Quốc",
     genre: "Huyền huyễn",
-    status: "Đang ra",
+    status: "Đang cập nhật",
     updatedAt: "7 giờ trước",
     views: "88.9K",
     viewsCount: 88900,
@@ -862,7 +862,7 @@ export function getStoryBySlug(slug: string): Story | undefined {
 
 export function getChapterByNumber(
   story: Story,
-  chapterNumber: number
+  chapterNumber: number,
 ): Chapter | undefined {
   return story.chapters.find((c) => c.number === chapterNumber);
 }

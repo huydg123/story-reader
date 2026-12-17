@@ -24,13 +24,13 @@ export function ComicCard({ story, progress }: ComicCardProps) {
 
         {/* Status badge */}
         <span
-          className={`absolute top-2 left-2 px-2 py-0.5 rounded-sm text-[11px] font-semibold leading-none ${
+          className={`badge-sheen absolute top-2.5 left-2.5 px-2.5 py-1 rounded text-xs font-bold leading-none shadow-md transition-transform duration-200 group-hover:scale-105 ${
             story.status === "Hoàn thành"
-              ? "bg-emerald-700/90 text-white"
-              : "bg-black/75 text-white"
+              ? "bg-emerald-600/95 text-white"
+              : "bg-black/80 backdrop-blur-[2px] text-white"
           }`}
         >
-          {story.status === "Hoàn thành" ? "Hoàn thành" : "Đang ra"}
+          {story.status === "Hoàn thành" ? "Hoàn thành" : "Đang cập nhật"}
         </span>
 
         {/* Views overlay */}

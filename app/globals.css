@@ -48,3 +48,33 @@ select:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
+
+@keyframes badge-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  35%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.badge-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: badge-sheen 3.2s ease-in-out infinite;
+  pointer-events: none;
+}

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { getAllStories, ORIGINS, type Origin } from "@/lib/stories";
+import { getAllStories } from "@/lib/stories";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookCover } from "@/components/BookCover";
@@ -12,52 +12,27 @@ type RankTab = "views" | "votes" | "rating";
 export default function RankingsPage() {
   const stories = getAllStories();
   const [tab, setTab] = useState<RankTab>("views");
-  const [originFilter, setOriginFilter] = useState<Origin | "Tất cả">("Tất cả");
 
   const rankedStories = useMemo(() => {
-    const filtered =
-      originFilter === "Tất cả"
-        ? stories
-        : stories.filter((s) => s.origin === originFilter);
-
-    return [...filtered].sort((a, b) => {
+    return [...stories].sort((a, b) => {
       if (tab === "views") return b.viewsCount - a.viewsCount;
       if (tab === "votes") return b.votes - a.votes;
       return b.rating - a.rating;
     });
-  }, [stories, tab, originFilter]);
+  }, [stories, tab]);
 
   return (
     <div className="min-h-full flex flex-col">
       <SiteHeader />
 
       <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="font-sans text-2xl font-bold tracking-tight text-[var(--text-main)]">
-              Bảng xếp hạng truyện
-            </h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              Xếp hạng các bộ truyện dịch được đọc và đề cử nhiều nhất.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {(["Tất cả", ...ORIGINS] as const).map((origin) => (
-              <button
-                key={origin}
-                type="button"
-                onClick={() => setOriginFilter(origin)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-                  originFilter === origin
-                    ? "bg-[var(--accent)] text-white"
-                    : "bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                }`}
-              >
-                {origin}
-              </button>
-            ))}
-          </div>
+        <div>
+          <h1 className="font-sans text-2xl font-bold tracking-tight text-[var(--text-main)]">
+            Bảng xếp hạng truyện
+          </h1>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
+            Xếp hạng các bộ truyện dịch được đọc và đề cử nhiều nhất.
+          </p>
         </div>
 
         {/* Ranking Criteria Tabs */}

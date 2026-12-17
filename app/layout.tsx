@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Lora } from "next/font/google";
+import { Be_Vietnam_Pro, Lora, Sriracha } from "next/font/google";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -17,10 +17,20 @@ const lora = Lora({
   display: "swap",
 });
 
+const sriracha = Sriracha({
+  variable: "--font-display",
+  subsets: ["vietnamese", "latin"],
+  weight: ["400"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Ổ của Bờ — Truyện dịch Trung, Nhật, Hàn mới mỗi ngày",
   description:
     "Đọc truyện dịch Trung Quốc, Nhật Bản, Hàn Quốc với giao diện trẻ trung, rõ nét, hỗ trợ sáng tối và tùy chỉnh đọc linh hoạt.",
+  icons: {
+    icon: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${beVietnamPro.variable} ${lora.variable} h-full antialiased`}
+      className={`${beVietnamPro.variable} ${lora.variable} ${sriracha.variable} h-full antialiased`}
     >
       <head>
         <script

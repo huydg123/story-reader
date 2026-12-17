@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Eye, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, Flame, Star } from "lucide-react";
 import type { Story } from "@/lib/stories";
 import { BookCover } from "@/components/BookCover";
 
@@ -357,14 +357,15 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
               <BookCover story={story} size="fill" />
 
               {/* Top badges */}
-              <div className="absolute top-2 left-2 flex items-center gap-1.5 pointer-events-none">
-                <span className="px-2 py-0.5 rounded-sm bg-[var(--accent)] text-white text-[11px] font-semibold">
+              <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
+                <span className="badge-sheen inline-flex items-center gap-1 px-2.5 py-1 rounded bg-gradient-to-r from-[#c84b31] to-[#e06246] text-white text-xs font-bold tracking-wide shadow-md transition-transform duration-200 group-hover:scale-105">
+                  <Flame className="w-3.5 h-3.5 fill-current" />
                   Đề cử
                 </span>
               </div>
 
-              <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-sm bg-black/75 text-amber-400 text-xs font-semibold inline-flex items-center gap-0.5 pointer-events-none">
-                <Star className="w-3 h-3 fill-current" />
+              <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 backdrop-blur-[2px] text-amber-400 text-xs font-bold inline-flex items-center gap-1 shadow-sm pointer-events-none">
+                <Star className="w-3.5 h-3.5 fill-current" />
                 {story.rating.toFixed(1)}
               </span>
 

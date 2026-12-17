@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Star } from "lucide-react";
-import { ORIGINS, type Genre, type Origin, type Story } from "@/lib/stories";
+import { type Genre, type Story } from "@/lib/stories";
 import { loadAllProgress, type ReadingProgress } from "@/lib/storage";
 import { BookCover } from "@/components/BookCover";
 import { FeaturedCarousel } from "@/components/FeaturedCarousel";
@@ -35,9 +35,6 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
 
   const [query, setQuery] = useState(urlQuery);
   const [selectedGenre, setSelectedGenre] = useState<string>(urlGenre);
-  const [selectedOrigin, setSelectedOrigin] = useState<Origin | "Tất cả">(
-    "Tất cả",
-  );
   const [onlyCompleted, setOnlyCompleted] = useState(
     urlStatus === "hoan-thanh",
   );
@@ -95,9 +92,6 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
       ) {
         return false;
       }
-      if (selectedOrigin !== "Tất cả" && story.origin !== selectedOrigin) {
-        return false;
-      }
       if (onlyCompleted && story.status !== "Hoàn thành") {
         return false;
       }
@@ -109,21 +103,17 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
         normalizeVi(story.origin).includes(q)
       );
     });
-  }, [stories, query, selectedGenre, selectedOrigin, onlyCompleted]);
+  }, [stories, query, selectedGenre, onlyCompleted]);
 
   const resetFilters = () => {
     setQuery("");
     setSelectedGenre("Tất cả");
-    setSelectedOrigin("Tất cả");
     setOnlyCompleted(false);
     router.push("/");
   };
 
   const isDefaultView =
-    !query &&
-    selectedGenre === "Tất cả" &&
-    selectedOrigin === "Tất cả" &&
-    !onlyCompleted;
+    !query && selectedGenre === "Tất cả" && !onlyCompleted;
 
   return (
     <div className="space-y-6">
@@ -197,32 +187,9 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
               >
                 {onlyCompleted ? "Truyện đã hoàn thành" : "Mới cập nhật"}
               </h1>
-
-              <div className="flex items-center gap-1.5">
-                {(["Tất cả", ...ORIGINS] as const).map((origin) => {
-                  const active = selectedOrigin === origin;
-                  return (
-                    <button
-                      key={origin}
-                      type="button"
-                      onClick={() => setSelectedOrigin(origin)}
-                      className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                        active
-                          ? "bg-[var(--text-main)] text-[var(--bg-surface)]"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-subtle)]"
-                      }`}
-                    >
-                      {origin}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
-            {(query ||
-              selectedGenre !== "Tất cả" ||
-              selectedOrigin !== "Tất cả" ||
-              onlyCompleted) && (
+            {(query || selectedGenre !== "Tất cả" || onlyCompleted) && (
               <div className="flex items-center justify-between text-xs text-[var(--text-muted)] bg-[var(--bg-surface)] border border-[var(--border-warm)] px-3.5 py-2 rounded">
                 <span>
                   Tìm thấy{" "}

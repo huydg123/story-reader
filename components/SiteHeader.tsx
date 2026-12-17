@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BookOpen,
   ChevronDown,
   Menu,
   Moon,
@@ -22,6 +21,7 @@ import {
   type UserAccount,
 } from "@/lib/storage";
 import { AuthModal } from "@/components/AuthModal";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -31,6 +31,7 @@ export function SiteHeader() {
   const [user, setUser] = useState<UserAccount | null>(null);
   const [searchText, setSearchText] = useState("");
   const [genreOpen, setGenreOpen] = useState(false);
+  const [mobileGenreOpen, setMobileGenreOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [authModal, setAuthModal] = useState<{
@@ -76,10 +77,10 @@ export function SiteHeader() {
   return (
     <>
       <header className="bg-[var(--bg-surface)] border-b border-[var(--border-warm)] sticky top-0 z-30">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: Mobile toggle + Logo + Compact Desktop Nav */}
-          <div className="flex items-center gap-6 min-w-0">
-            <div className="flex items-center gap-2.5 shrink-0">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] sm:h-[76px] flex items-center justify-between gap-4">
+          {/* Left: Mobile toggle + Logo + Desktop Nav */}
+          <div className="flex items-center gap-7 min-w-0">
+            <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -87,32 +88,22 @@ export function SiteHeader() {
                 aria-expanded={mobileMenuOpen}
                 className="lg:hidden p-2 text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
 
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2.5 text-[var(--text-main)] hover:opacity-85 transition-opacity shrink-0"
-              >
-                <span className="w-8 h-8 rounded bg-[var(--accent)] text-white flex items-center justify-center shrink-0">
-                  <BookOpen className="w-4 h-4" />
-                </span>
-                <span className="font-sans font-bold text-lg sm:text-xl tracking-tight">
-                  Ổ của Bờ
-                </span>
-              </Link>
+              <BrandLogo />
             </div>
 
             <nav
               aria-label="Thanh menu chính"
-              className="hidden lg:flex items-center gap-1.5 text-[15px]"
+              className="hidden lg:flex items-center gap-2 text-base font-bold"
             >
               <Link
                 href="/"
-                className={`px-2.5 py-1.5 rounded font-medium transition-colors ${
+                className={`px-3 py-2 rounded transition-colors ${
                   pathname === "/"
-                    ? "text-[var(--accent-text)] font-semibold"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    ? "text-[var(--accent-text)]"
+                    : "text-[var(--text-main)]/80 hover:text-[var(--accent-text)]"
                 }`}
               >
                 Trang chủ
@@ -120,14 +111,14 @@ export function SiteHeader() {
 
               <Link
                 href="/#moi-cap-nhat"
-                className="px-2.5 py-1.5 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                className="px-3 py-2 rounded text-[var(--text-main)]/80 hover:text-[var(--accent-text)] transition-colors"
               >
                 Mới cập nhật
               </Link>
 
               <Link
                 href="/?trangthai=hoan-thanh"
-                className="px-2.5 py-1.5 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                className="px-3 py-2 rounded text-[var(--text-main)]/80 hover:text-[var(--accent-text)] transition-colors"
               >
                 Hoàn thành
               </Link>
@@ -142,21 +133,21 @@ export function SiteHeader() {
                   type="button"
                   onClick={() => setGenreOpen((prev) => !prev)}
                   aria-expanded={genreOpen}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-[var(--text-main)]/80 hover:text-[var(--accent-text)] transition-colors"
                 >
                   <span>Thể loại</span>
-                  <ChevronDown className="w-3.5 h-3.5" />
+                  <ChevronDown className="w-4 h-4" />
                 </button>
 
                 {genreOpen && (
                   <div className="absolute left-0 top-full pt-1.5 z-40">
-                    <div className="w-64 rounded bg-[var(--bg-surface)] border border-[var(--border-warm)] shadow-sm p-2 grid grid-cols-2 gap-1">
+                    <div className="w-52 max-h-80 overflow-y-auto rounded bg-[var(--bg-surface)] border border-[var(--border-warm)] shadow-sm py-1.5 flex flex-col">
                       {GENRES.map((genre) => (
                         <Link
                           key={genre}
                           href={`/?theloai=${encodeURIComponent(genre)}`}
                           onClick={() => setGenreOpen(false)}
-                          className="px-2.5 py-1.5 rounded text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-text)] transition-colors"
+                          className="px-4 py-2.5 text-[15px] font-bold text-[var(--text-main)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-text)] transition-colors"
                         >
                           {genre}
                         </Link>
@@ -168,10 +159,10 @@ export function SiteHeader() {
 
               <Link
                 href="/bang-xep-hang"
-                className={`px-2.5 py-1.5 rounded font-medium transition-colors ${
+                className={`px-3 py-2 rounded transition-colors ${
                   pathname === "/bang-xep-hang"
-                    ? "text-[var(--accent-text)] font-semibold"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    ? "text-[var(--accent-text)]"
+                    : "text-[var(--text-main)]/80 hover:text-[var(--accent-text)]"
                 }`}
               >
                 Xếp hạng
@@ -179,10 +170,10 @@ export function SiteHeader() {
 
               <Link
                 href="/tu-sach"
-                className={`px-2.5 py-1.5 rounded font-medium transition-colors ${
+                className={`px-3 py-2 rounded transition-colors ${
                   pathname === "/tu-sach"
-                    ? "text-[var(--accent-text)] font-semibold"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    ? "text-[var(--accent-text)]"
+                    : "text-[var(--text-main)]/80 hover:text-[var(--accent-text)]"
                 }`}
               >
                 Tủ sách
@@ -191,10 +182,10 @@ export function SiteHeader() {
           </div>
 
           {/* Right: Search + Theme + Auth */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <form
               onSubmit={handleSearch}
-              className="hidden sm:flex items-center relative w-56 md:w-72"
+              className="hidden sm:flex items-center relative w-60 md:w-80"
             >
               <label htmlFor="header-search" className="sr-only">
                 Tìm truyện hoặc tác giả
@@ -205,12 +196,12 @@ export function SiteHeader() {
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Tìm truyện, tác giả..."
-                className="w-full pl-3.5 pr-9 py-2 text-sm rounded bg-[var(--bg-paper)] border border-[var(--border-warm)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+                className="w-full pl-4 pr-10 py-2.5 text-[15px] rounded bg-[var(--bg-paper)] border border-[var(--border-warm)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
               />
               <button
                 type="submit"
                 aria-label="Tìm kiếm"
-                className="absolute right-2.5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                className="absolute right-3 text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -225,12 +216,12 @@ export function SiteHeader() {
                   : "Chuyển sang giao diện tối"
               }
               title={theme === "dark" ? "Chế độ sáng" : "Chế độ tối"}
-              className="p-2 rounded border border-[var(--border-warm)] bg-[var(--bg-paper)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+              className="p-2.5 rounded border border-[var(--border-warm)] bg-[var(--bg-paper)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
             >
               {theme === "dark" ? (
-                <Sun className="w-4 h-4" />
+                <Sun className="w-5 h-5" />
               ) : (
-                <Moon className="w-4 h-4" />
+                <Moon className="w-5 h-5" />
               )}
             </button>
 
@@ -289,14 +280,14 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={() => setAuthModal({ open: true, mode: "login" })}
-                  className="px-3.5 py-2 rounded text-sm font-medium border border-[var(--border-warm)] bg-[var(--bg-paper)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] transition-colors"
+                  className="px-4 py-2.5 rounded text-[15px] font-bold border border-[var(--border-warm)] bg-[var(--bg-paper)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] transition-colors"
                 >
                   Đăng nhập
                 </button>
                 <button
                   type="button"
                   onClick={() => setAuthModal({ open: true, mode: "register" })}
-                  className="hidden sm:inline-flex px-4 py-2 rounded text-sm font-medium bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-colors"
+                  className="hidden sm:inline-flex px-4 py-2.5 rounded text-[15px] font-bold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white transition-colors"
                 >
                   Đăng ký
                 </button>
@@ -325,60 +316,78 @@ export function SiteHeader() {
               </button>
             </form>
 
-            <div className="flex flex-col gap-1 text-sm">
+            <div className="flex flex-col gap-1 text-base font-bold">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-2.5 py-2 rounded font-medium hover:bg-[var(--bg-subtle)]"
+                className="px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)]"
               >
                 Trang chủ
               </Link>
               <Link
                 href="/#moi-cap-nhat"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-2.5 py-2 rounded font-medium hover:bg-[var(--bg-subtle)]"
+                className="px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)]"
               >
                 Mới cập nhật
               </Link>
               <Link
                 href="/?trangthai=hoan-thanh"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-2.5 py-2 rounded font-medium hover:bg-[var(--bg-subtle)]"
+                className="px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)]"
               >
                 Hoàn thành
               </Link>
+
+              {/* Mobile Collapsible Categories Dropdown */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileGenreOpen((prev) => !prev)}
+                  aria-expanded={mobileGenreOpen}
+                  className="w-full flex items-center justify-between px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)] transition-colors"
+                >
+                  <span>Thể loại</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[var(--text-muted)] transition-transform duration-200 ${
+                      mobileGenreOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {mobileGenreOpen && (
+                  <div className="mt-1 ml-2 pl-2.5 border-l border-[var(--border-warm)] max-h-64 overflow-y-auto flex flex-col py-1">
+                    {GENRES.map((genre) => (
+                      <Link
+                        key={genre}
+                        href={`/?theloai=${encodeURIComponent(genre)}`}
+                        onClick={() => {
+                          setMobileGenreOpen(false);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="px-2.5 py-2 rounded text-sm font-bold text-[var(--text-main)]/80 hover:text-[var(--accent-text)] hover:bg-[var(--bg-subtle)] transition-colors"
+                      >
+                        {genre}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <Link
                 href="/bang-xep-hang"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-2.5 py-2 rounded font-medium hover:bg-[var(--bg-subtle)]"
+                className="px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)]"
               >
                 Bảng xếp hạng
               </Link>
               <Link
                 href="/tu-sach"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-2.5 py-2 rounded font-medium hover:bg-[var(--bg-subtle)]"
+                className="px-2.5 py-2 rounded hover:bg-[var(--bg-subtle)]"
               >
                 Tủ sách
               </Link>
-            </div>
-
-            <div className="pt-2 border-t border-[var(--border-warm)]">
-              <p className="text-xs font-semibold text-[var(--text-muted)] mb-2">
-                Thể loại
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {GENRES.map((genre) => (
-                  <Link
-                    key={genre}
-                    href={`/?theloai=${encodeURIComponent(genre)}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-2.5 py-1 rounded text-xs bg-[var(--bg-paper)] border border-[var(--border-warm)] text-[var(--text-main)]"
-                  >
-                    {genre}
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         )}
