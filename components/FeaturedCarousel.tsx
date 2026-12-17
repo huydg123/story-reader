@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, Eye, Star } from "lucide-react";
 import type { Story } from "@/lib/stories";
 import { BookCover } from "@/components/BookCover";
 
@@ -285,16 +286,13 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
       onTouchEnd={() => setPaused(false)}
       className="space-y-3 overflow-hidden"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-1.5 h-5 rounded-full bg-orange-500" />
-          <h2
-            id="featured-heading"
-            className="font-sans font-bold text-lg sm:text-xl text-[var(--text-main)]"
-          >
-            Truyện đề cử nổi bật
-          </h2>
-        </div>
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--border-warm)] pb-3">
+        <h2
+          id="featured-heading"
+          className="font-sans font-bold text-xl sm:text-2xl text-[var(--text-main)]"
+        >
+          Truyện đề cử
+        </h2>
 
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1">
@@ -302,25 +300,25 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
               type="button"
               onClick={() => scrollToIndex(activeIndex - 1)}
               aria-label="Slide trước"
-              className="w-8 h-8 rounded-lg border border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] flex items-center justify-center text-base font-bold transition-colors"
+              className="w-8 h-8 rounded border border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] flex items-center justify-center transition-colors"
             >
-              ‹
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => scrollToIndex(activeIndex + 1)}
               aria-label="Slide tiếp theo"
-              className="w-8 h-8 rounded-lg border border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] flex items-center justify-center text-base font-bold transition-colors"
+              className="w-8 h-8 rounded border border-[var(--border-warm)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-subtle)] flex items-center justify-center transition-colors"
             >
-              ›
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           <Link
             href="/bang-xep-hang"
-            className="text-xs sm:text-sm font-semibold text-[var(--accent-text)] hover:underline ml-1"
+            className="text-sm font-medium text-[var(--accent-text)] hover:underline ml-1"
           >
-            Bảng xếp hạng →
+            Xem tất cả →
           </Link>
         </div>
       </div>
@@ -350,7 +348,7 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
                 dragRef.current.moved = false;
               }
             }}
-            className={`group relative w-[74%] sm:w-[46%] md:w-[31%] lg:w-[23.8%] shrink-0 border border-[var(--border-warm)] bg-[var(--bg-surface)] overflow-hidden hover:border-[var(--accent-text)]/60 transition-colors ${
+            className={`group relative w-[64%] sm:w-[40%] md:w-[29%] lg:w-[22.5%] xl:w-[19%] shrink-0 rounded-sm border border-[var(--border-warm)] bg-[var(--bg-surface)] overflow-hidden hover:border-[var(--accent)]/60 transition-colors ${
               isDragging || isGliding ? "" : "snap-start"
             }`}
           >
@@ -359,30 +357,31 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
               <BookCover story={story} size="fill" />
 
               {/* Top badges */}
-              <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
-                <span className="px-2 py-0.5 bg-orange-500 text-white text-[11px] font-bold tracking-wide shadow-sm">
-                  HOT
-                </span>
-                <span className="px-2 py-0.5 bg-black/65 text-white text-[11px] font-semibold">
-                  {story.origin}
+              <div className="absolute top-2 left-2 flex items-center gap-1.5 pointer-events-none">
+                <span className="px-2 py-0.5 rounded-sm bg-[var(--accent)] text-white text-[11px] font-semibold">
+                  Đề cử
                 </span>
               </div>
 
-              <span className="absolute top-2.5 right-2.5 px-2 py-0.5 bg-black/65 text-amber-400 text-xs font-bold pointer-events-none">
-                ★ {story.rating.toFixed(1)}
+              <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-sm bg-black/75 text-amber-400 text-xs font-semibold inline-flex items-center gap-0.5 pointer-events-none">
+                <Star className="w-3 h-3 fill-current" />
+                {story.rating.toFixed(1)}
               </span>
 
               {/* Bottom title & info overlay */}
-              <div className="absolute inset-x-0 bottom-0 p-3.5 pt-12 bg-gradient-to-t from-black/95 via-black/65 to-transparent text-white pointer-events-none">
-                <h3 className="font-sans font-bold text-base sm:text-lg leading-snug line-clamp-2 group-hover:text-sky-300 transition-colors">
+              <div className="absolute inset-x-0 bottom-0 p-3.5 pt-14 bg-gradient-to-t from-black/95 via-black/65 to-transparent text-white pointer-events-none">
+                <h3 className="font-sans font-bold text-base leading-snug line-clamp-2 group-hover:text-amber-300 transition-colors">
                   {story.title}
                 </h3>
                 <p className="text-xs text-white/80 mt-1 truncate">
-                  {story.author} · {story.genre}
+                  {story.genre} · {story.origin}
                 </p>
-                <div className="flex items-center justify-between text-[11px] text-white/75 mt-1.5">
-                  <span>{story.chapters.length} chương</span>
-                  <span>{story.views} lượt đọc</span>
+                <div className="flex items-center justify-between text-xs text-white/85 mt-1.5">
+                  <span>Chương {story.chapters.length}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Eye className="w-3.5 h-3.5" />
+                    {story.views}
+                  </span>
                 </div>
               </div>
             </div>
@@ -398,10 +397,10 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
             type="button"
             onClick={() => scrollToIndex(idx)}
             aria-label={`Đến truyện ${idx + 1}`}
-            className={`h-2 transition-all ${
+            className={`h-1.5 rounded-full transition-all ${
               activeIndex === idx
                 ? "w-6 bg-[var(--accent)]"
-                : "w-2 bg-[var(--border-warm)] hover:bg-[var(--text-muted)]"
+                : "w-1.5 bg-[var(--border-warm)] hover:bg-[var(--text-muted)]"
             }`}
           />
         ))}

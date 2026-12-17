@@ -7,7 +7,7 @@ import { Star } from "lucide-react";
 import { ORIGINS, type Genre, type Origin, type Story } from "@/lib/stories";
 import { loadAllProgress, type ReadingProgress } from "@/lib/storage";
 import { BookCover } from "@/components/BookCover";
-import { FeaturedComic } from "@/components/FeaturedComic";
+import { FeaturedCarousel } from "@/components/FeaturedCarousel";
 import { CategoryTags } from "@/components/CategoryTags";
 import { ComicCard } from "@/components/ComicCard";
 import { RankingList } from "@/components/RankingList";
@@ -79,7 +79,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
   }, [progressMap, stories]);
 
   const featuredStories = useMemo(() => {
-    return [...stories].sort((a, b) => b.votes - a.votes).slice(0, 5);
+    return [...stories].sort((a, b) => b.votes - a.votes).slice(0, 10);
   }, [stories]);
 
   const popularStories = useMemo(() => {
@@ -127,8 +127,8 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
 
   return (
     <div className="space-y-6">
-      {/* Compact Featured Comic Hero */}
-      {isDefaultView && <FeaturedComic stories={featuredStories} />}
+      {/* Swipeable Featured Carousel */}
+      {isDefaultView && <FeaturedCarousel stories={featuredStories} />}
 
       {/* Popular Categories */}
       <section aria-label="Thể loại phổ biến" className="space-y-2">
