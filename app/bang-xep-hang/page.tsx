@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookCover } from "@/components/BookCover";
 
-type RankTab = "views" | "votes" | "rating";
+type RankTab = "views" | "votes";
 
 export default function RankingsPage() {
   const stories = getAllStories();
@@ -16,8 +16,7 @@ export default function RankingsPage() {
   const rankedStories = useMemo(() => {
     return [...stories].sort((a, b) => {
       if (tab === "views") return b.viewsCount - a.viewsCount;
-      if (tab === "votes") return b.votes - a.votes;
-      return b.rating - a.rating;
+      return b.votes - a.votes;
     });
   }, [stories, tab]);
 
@@ -45,7 +44,6 @@ export default function RankingsPage() {
             [
               { id: "views", label: "Đọc nhiều nhất" },
               { id: "votes", label: "Đề cử cao" },
-              { id: "rating", label: "Đánh giá tốt" },
             ] as const
           ).map((item) => (
             <button
@@ -98,7 +96,6 @@ export default function RankingsPage() {
                       {tab === "views" && `${story.views} lượt đọc`}
                       {tab === "votes" &&
                         `${story.votes.toLocaleString("vi-VN")} đề cử`}
-                      {tab === "rating" && `★ ${story.rating.toFixed(1)} / 5.0`}
                     </span>
                   </div>
 

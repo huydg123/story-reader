@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Star } from "lucide-react";
+import { Eye } from "lucide-react";
 import { type Genre, type Story } from "@/lib/stories";
 import { loadAllProgress, type ReadingProgress } from "@/lib/storage";
 import { BookCover } from "@/components/BookCover";
@@ -83,7 +83,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
   }, [stories]);
 
   const popularStories = useMemo(() => {
-    return [...stories].sort((a, b) => b.rating - a.rating).slice(0, 4);
+    return [...stories].sort((a, b) => b.viewsCount - a.viewsCount).slice(0, 4);
   }, [stories]);
 
   const filteredStories = useMemo(() => {
@@ -284,9 +284,9 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
                         <h3 className="font-sans font-semibold text-base text-[var(--text-main)] group-hover:text-[var(--accent-text)] transition-colors line-clamp-1">
                           {story.title}
                         </h3>
-                        <span className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
-                          <Star className="w-3.5 h-3.5 fill-current" />
-                          {story.rating.toFixed(1)}
+                        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)]">
+                          <Eye className="w-3.5 h-3.5" />
+                          {story.views}
                         </span>
                       </div>
 

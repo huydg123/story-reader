@@ -95,9 +95,8 @@ async function StoryDetailContent({
               <span className="inline-block px-2.5 py-0.5 rounded text-xs font-medium bg-[var(--bg-subtle)] text-[var(--text-main)]">
                 {story.origin}
               </span>
-              <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                ★ {story.rating.toFixed(1)} (
-                {story.votes.toLocaleString("vi-VN")} đề cử)
+              <span className="text-xs font-medium text-[var(--text-muted)]">
+                {story.votes.toLocaleString("vi-VN")} đề cử
               </span>
             </div>
 

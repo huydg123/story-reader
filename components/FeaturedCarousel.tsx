@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Eye, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye } from "lucide-react";
 import type { Story } from "@/lib/stories";
 import { BookCover } from "@/components/BookCover";
 
@@ -370,11 +370,6 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
                   Đề cử
                 </span>
               </div>
-
-              <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 text-amber-400 text-xs font-bold leading-none inline-flex items-center gap-1 pointer-events-none">
-                <Star className="w-3.5 h-3.5 fill-current" />
-                {story.rating.toFixed(1)}
-              </span>
 
               {/* Bottom title & info overlay */}
               <div className="absolute inset-x-0 bottom-0 p-3.5 pt-14 bg-gradient-to-t from-black/95 via-black/65 to-transparent text-white pointer-events-none">

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Eye, Star } from "lucide-react";
+import { Eye } from "lucide-react";
 import type { Story } from "@/lib/stories";
 
 type Period = "daily" | "weekly" | "monthly";
@@ -123,10 +123,6 @@ export function RankingList({ stories }: RankingListProps) {
                   <span className="inline-flex items-center gap-1">
                     <Eye className="w-3.5 h-3.5" />
                     {story.views}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
-                    <Star className="w-3.5 h-3.5 fill-current" />
-                    {story.rating.toFixed(1)}
                   </span>
                 </div>
               </div>
