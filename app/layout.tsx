@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--bg-paper)] text-[var(--text-main)] selection:bg-[#2563eb]/20 transition-colors duration-150">
+      <body className="min-h-full flex flex-col bg-[var(--bg-paper)] text-[var(--text-main)] selection:bg-[var(--accent)]/20 transition-colors duration-150">
         {children}
       </body>
     </html>

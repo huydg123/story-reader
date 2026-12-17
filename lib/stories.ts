@@ -67,7 +67,7 @@ export const STORIES: Story[] = [
     viewsCount: 128400,
     votes: 4820,
     rating: 4.9,
-    coverImage: "/covers/kiem-lai-thien-ngoai.svg",
+    coverImage: "/covers/kiem-lai-thien-ngoai.jpg",
     coverTone: {
       bg: "#213832",
       accent: "#C8A96A",
@@ -127,7 +127,7 @@ export const STORIES: Story[] = [
     viewsCount: 94200,
     votes: 3910,
     rating: 4.8,
-    coverImage: "/covers/ky-uc-tiem-ca-phe-mua.svg",
+    coverImage: "/covers/ky-uc-tiem-ca-phe-mua.jpg",
     coverTone: {
       bg: "#EAE3D2",
       accent: "#7C4D3A",
@@ -242,7 +242,7 @@ export const STORIES: Story[] = [
     viewsCount: 86500,
     votes: 3520,
     rating: 4.8,
-    coverImage: "/covers/phuong-nghich-cuu-tieu.svg",
+    coverImage: "/covers/phuong-nghich-cuu-tieu.jpg",
     coverTone: {
       bg: "#F2E2DC",
       accent: "#9E5146",
@@ -353,7 +353,7 @@ export const STORIES: Story[] = [
     viewsCount: 64800,
     votes: 2640,
     rating: 4.8,
-    coverImage: "/covers/an-mang-chuyen-tau-shinkansen-dem.svg",
+    coverImage: "/covers/an-mang-chuyen-tau-shinkansen-dem.jpg",
     coverTone: {
       bg: "#23201E",
       accent: "#A6634B",
@@ -452,7 +452,7 @@ export const STORIES: Story[] = [
     viewsCount: 58900,
     votes: 2150,
     rating: 4.6,
-    coverImage: "/covers/tiem-sach-thoi-khong-thuong-hai.svg",
+    coverImage: "/covers/tiem-sach-thoi-khong-thuong-hai.jpg",
     coverTone: {
       bg: "#3A332C",
       accent: "#D19A66",
@@ -495,7 +495,7 @@ export const STORIES: Story[] = [
     viewsCount: 91300,
     votes: 3780,
     rating: 4.8,
-    coverImage: "/covers/da-de-vuong-trieu.svg",
+    coverImage: "/covers/da-de-vuong-trieu.jpg",
     coverTone: { bg: "#14111d", accent: "#fbbf24", text: "#f3f4f6" },
     synopsis:
       "Tại vương triều Đại Tần suy tàn, thiếu niên hoàng tử bị đày ra biên ải phía bắc vô tình thức tỉnh huyết mạch Dạ Đế cổ xưa. Từ một quân cờ bị bỏ rơi, hắn từng bước thu phục bắc cảnh và viết lại trật tự thiên hạ.",
@@ -534,7 +534,7 @@ export const STORIES: Story[] = [
     viewsCount: 78400,
     votes: 3420,
     rating: 4.9,
-    coverImage: "/covers/mua-thu-o-kyoto.svg",
+    coverImage: "/covers/mua-thu-o-kyoto.jpg",
     coverTone: { bg: "#7c2d12", accent: "#fb923c", text: "#fff7ed" },
     synopsis:
       "Chuyển về Kyoto sống cùng ông ngoại để chữa lành sau biến cố gia đình, cô nữ sinh Yui tình cờ nhận làm thêm tại tiệm đồ cổ gần đền Fushimi Inari. Mỗi món đồ cũ ở đây đều cất giữ một mảnh ký ức mùa thu chưa từng phai.",
@@ -572,7 +572,7 @@ export const STORIES: Story[] = [
     viewsCount: 101200,
     votes: 3980,
     rating: 4.8,
-    coverImage: "/covers/phap-su-hoi-quy-tu-dia-nguc.svg",
+    coverImage: "/covers/phap-su-hoi-quy-tu-dia-nguc.jpg",
     coverTone: { bg: "#1a0b0e", accent: "#fb923c", text: "#fef2f2" },
     synopsis:
       "Sau hai trăm năm chiến đấu đơn độc trong Khe Nứt Địa Ngục để bảo vệ Trái Đất, Đại Pháp Sư Lee Han-seok bị phản bội ngay trước cánh cổng trở về. Mở mắt ra một lần nữa, anh thấy mình quay lại đúng ngày Tháp Quỷ vừa xuất hiện tại Seoul.",
@@ -609,7 +609,7 @@ export const STORIES: Story[] = [
     viewsCount: 82700,
     votes: 3610,
     rating: 4.9,
-    coverImage: "/covers/thanh-xuan-khong-hen-lai.svg",
+    coverImage: "/covers/thanh-xuan-khong-hen-lai.jpg",
     coverTone: { bg: "#1e3a5f", accent: "#93c5fd", text: "#eff6ff" },
     synopsis:
       "Bốn năm đại học ở Hàng Châu, Lâm Vi luôn là cô gái lặng lẽ ngồi hàng ghế cuối giảng đường khoa Kiến trúc, còn Lục Thần là nam thần khóa trên lúc nào cũng rực rỡ dưới nắng sân bóng. Một bản vẽ bị bỏ quên đã kéo hai thế giới lại gần nhau.",
@@ -646,7 +646,7 @@ export const STORIES: Story[] = [
     viewsCount: 61500,
     votes: 2790,
     rating: 4.8,
-    coverImage: "/covers/tu-vien-tren-vach-da.svg",
+    coverImage: "/covers/tu-vien-tren-vach-da.jpg",
     coverTone: { bg: "#0f172a", accent: "#fbbf24", text: "#f8fafc" },
     synopsis:
       "Bảy thành viên câu lạc bộ trinh thám đại học Kyoto nhận lời mời đến nghỉ đông tại một tu viện cổ trên vách đá vùng Hokkaido. Khi bão tuyết cắt đứt cây cầu treo duy nhất nối với đất liền, từng người một lần lượt biến mất theo lời đồng dao cũ.",
@@ -683,7 +683,7 @@ export const STORIES: Story[] = [
     viewsCount: 97600,
     votes: 3890,
     rating: 4.8,
-    coverImage: "/covers/van-co-chi-ton.svg",
+    coverImage: "/covers/van-co-chi-ton.jpg",
     coverTone: { bg: "#064e3b", accent: "#fde68a", text: "#ecfdf5" },
     synopsis:
       "Thiên tài kiếm đạo một thời bị đoạt mất kiếm cốt, sống ẩn dật tại một tiểu trấn hẻo lánh suốt mười năm. Cho đến ngày cây cổ thụ trước nhà nở hoa vàng, thanh kiếm trong tâm thức hắn cũng theo đó mà thức tỉnh.",
@@ -719,7 +719,7 @@ export const STORIES: Story[] = [
     viewsCount: 55300,
     votes: 2410,
     rating: 4.6,
-    coverImage: "/covers/quy-tuc-o-busan.svg",
+    coverImage: "/covers/quy-tuc-o-busan.jpg",
     coverTone: { bg: "#0c192c", accent: "#38bdf8", text: "#f0f9ff" },
     synopsis:
       "Người thừa kế tập đoàn tài phiệt lớn nhất Hàn Quốc quyết định ẩn danh làm nhân viên bình thường tại chi nhánh cảng Busan để điều tra đường dây tham nhũng nội bộ — và vô tình tìm thấy gia đình thật sự giữa những đồng nghiệp giản dị.",
@@ -755,7 +755,7 @@ export const STORIES: Story[] = [
     viewsCount: 69200,
     votes: 3120,
     rating: 4.7,
-    coverImage: "/covers/hiep-si-khong-phep-thuat.svg",
+    coverImage: "/covers/hiep-si-khong-phep-thuat.jpg",
     coverTone: { bg: "#1e293b", accent: "#fbbf24", text: "#f8fafc" },
     synopsis:
       "Sinh ra trong gia tộc pháp sư danh giá nhưng hoàn toàn không có chút ma lực nào, Arthur chỉ có thể rèn luyện kiếm thuật thuần túy suốt mười năm. Ngày học viện ma thuật bị hắc long tập kích, thanh kiếm thép bình thường của cậu lại chém đứt cả ma pháp cấm.",
@@ -791,7 +791,7 @@ export const STORIES: Story[] = [
     viewsCount: 74800,
     votes: 3340,
     rating: 4.8,
-    coverImage: "/covers/hoa-giay-duoi-trang-khuyet.svg",
+    coverImage: "/covers/hoa-giay-duoi-trang-khuyet.jpg",
     coverTone: { bg: "#31102f", accent: "#f5d0fe", text: "#fdf4ff" },
     synopsis:
       "Giữa thời dân quốc đầy biến động ở Thượng Hải, cô tiểu thư nhà họ Tô và vị bác sĩ quân y trầm lặng nhiều lần lướt qua nhau giữa khói lửa chiến tranh, để rồi nhận ra tình cảm sâu nặng nhất lại nằm ở những bức thư chưa từng gửi.",
@@ -827,7 +827,7 @@ export const STORIES: Story[] = [
     viewsCount: 88900,
     votes: 3690,
     rating: 4.8,
-    coverImage: "/covers/dai-thu-vien-akasha.svg",
+    coverImage: "/covers/dai-thu-vien-akasha.jpg",
     coverTone: { bg: "#0f172a", accent: "#818cf8", text: "#eef2ff" },
     synopsis:
       "Ở thế giới nơi tri thức là nguồn gốc của mọi ma pháp, cô thủ thư trẻ tuổi Seo-yeon vô tình mở khóa tầng hầm cấm của Đại Thư Viện Akasha và trở thành người giữ chìa khóa cho bảy cuốn ma điển thất truyền.",

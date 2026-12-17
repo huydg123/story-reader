@@ -45,9 +45,11 @@ async function StoryDetailContent({
   }
 
   const firstChapter = story.chapters[0]?.number ?? 1;
+  const latestChapter =
+    story.chapters[story.chapters.length - 1]?.number ?? firstChapter;
 
   return (
-    <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 space-y-8">
+    <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* Breadcrumb */}
       <nav
         aria-label="Đường dẫn"
@@ -128,7 +130,11 @@ async function StoryDetailContent({
             <span>Cập nhật {story.updatedAt}</span>
           </div>
 
-          <StoryActions slug={story.slug} firstChapter={firstChapter} />
+          <StoryActions
+            slug={story.slug}
+            firstChapter={firstChapter}
+            latestChapter={latestChapter}
+          />
         </div>
       </section>
 
