@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Eye, Flame, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Eye, Star } from "lucide-react";
 import type { Story } from "@/lib/stories";
 import { BookCover } from "@/components/BookCover";
 
@@ -59,7 +59,8 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
       if (!track || stories.length === 0) return;
       stopInertia();
 
-      const wrapped = ((index % stories.length) + stories.length) % stories.length;
+      const wrapped =
+        ((index % stories.length) + stories.length) % stories.length;
       const cards = track.children;
       const target = cards[wrapped] as HTMLElement | undefined;
       if (!target) return;
@@ -70,7 +71,7 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
       });
       setActiveIndex(wrapped);
     },
-    [stories.length, stopInertia]
+    [stories.length, stopInertia],
   );
 
   // Sync activeIndex on scroll/swipe
@@ -112,7 +113,14 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
     }, 4000);
 
     return () => clearInterval(timer);
-  }, [paused, isDragging, isGliding, activeIndex, stories.length, scrollToIndex]);
+  }, [
+    paused,
+    isDragging,
+    isGliding,
+    activeIndex,
+    stories.length,
+    scrollToIndex,
+  ]);
 
   // Global window mousemove & mouseup while dragging so moving outside the box keeps stretching
   useEffect(() => {
@@ -198,7 +206,7 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
             track.scrollLeft = 0;
             currentBounce = Math.min(
               150,
-              currentBounce + Math.abs(v * dt) * 0.5
+              currentBounce + Math.abs(v * dt) * 0.5,
             );
             bounceRef.current = currentBounce;
             setBounceX(currentBounce);
@@ -207,7 +215,7 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
             track.scrollLeft = maxScroll;
             currentBounce = -Math.min(
               150,
-              Math.abs(currentBounce) + Math.abs(v * dt) * 0.5
+              Math.abs(currentBounce) + Math.abs(v * dt) * 0.5,
             );
             bounceRef.current = currentBounce;
             setBounceX(currentBounce);
@@ -358,13 +366,12 @@ export function FeaturedCarousel({ stories }: FeaturedCarouselProps) {
 
               {/* Top badges */}
               <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
-                <span className="badge-sheen inline-flex items-center gap-1 px-2.5 py-1 rounded bg-gradient-to-r from-[#c84b31] to-[#e06246] text-white text-xs font-bold tracking-wide shadow-md transition-transform duration-200 group-hover:scale-105">
-                  <Flame className="w-3.5 h-3.5 fill-current" />
+                <span className="px-2.5 py-1 rounded bg-[var(--accent)] text-white text-xs font-bold leading-none">
                   Đề cử
                 </span>
               </div>
 
-              <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 backdrop-blur-[2px] text-amber-400 text-xs font-bold inline-flex items-center gap-1 shadow-sm pointer-events-none">
+              <span className="absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 text-amber-400 text-xs font-bold leading-none inline-flex items-center gap-1 pointer-events-none">
                 <Star className="w-3.5 h-3.5 fill-current" />
                 {story.rating.toFixed(1)}
               </span>

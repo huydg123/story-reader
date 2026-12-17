@@ -32,12 +32,14 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
   const urlQuery = searchParams.get("q") ?? "";
   const urlGenre = searchParams.get("theloai") ?? "Tất cả";
   const urlStatus = searchParams.get("trangthai") ?? "tat-ca";
+  const urlSort = searchParams.get("sapxep") ?? "moi-nhat";
 
   const [query, setQuery] = useState(urlQuery);
   const [selectedGenre, setSelectedGenre] = useState<string>(urlGenre);
   const [onlyCompleted, setOnlyCompleted] = useState(
     urlStatus === "hoan-thanh",
   );
+  const [onlyHot, setOnlyHot] = useState(urlSort === "hot");
   const [progressMap, setProgressMap] = useState<
     Record<string, ReadingProgress>
   >({});
@@ -47,9 +49,10 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
       setQuery(urlQuery);
       setSelectedGenre(urlGenre);
       setOnlyCompleted(urlStatus === "hoan-thanh");
+      setOnlyHot(urlSort === "hot");
     });
     return () => cancelAnimationFrame(frame);
-  }, [urlQuery, urlGenre, urlStatus]);
+  }, [urlQuery, urlGenre, urlStatus, urlSort]);
 
   useEffect(() => {
     const sync = () => setProgressMap(loadAllProgress());
@@ -85,7 +88,7 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
 
   const filteredStories = useMemo(() => {
     const q = normalizeVi(query);
-    return stories.filter((story) => {
+    const matched = stories.filter((story) => {
       if (
         selectedGenre !== "Tất cả" &&
         story.genre !== (selectedGenre as Genre)
@@ -103,17 +106,22 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
         normalizeVi(story.origin).includes(q)
       );
     });
-  }, [stories, query, selectedGenre, onlyCompleted]);
+    if (onlyHot) {
+      return [...matched].sort((a, b) => b.viewsCount - a.viewsCount);
+    }
+    return matched;
+  }, [stories, query, selectedGenre, onlyCompleted, onlyHot]);
 
   const resetFilters = () => {
     setQuery("");
     setSelectedGenre("Tất cả");
     setOnlyCompleted(false);
+    setOnlyHot(false);
     router.push("/");
   };
 
   const isDefaultView =
-    !query && selectedGenre === "Tất cả" && !onlyCompleted;
+    !query && selectedGenre === "Tất cả" && !onlyCompleted && !onlyHot;
 
   return (
     <div className="space-y-6">
@@ -185,11 +193,15 @@ export function HomeCatalog({ stories }: HomeCatalogProps) {
                 id="recently-updated-heading"
                 className="font-sans font-bold text-xl sm:text-2xl text-[var(--text-main)]"
               >
-                {onlyCompleted ? "Truyện đã hoàn thành" : "Mới cập nhật"}
+                {onlyHot
+                  ? "Truyện Hot"
+                  : onlyCompleted
+                    ? "Truyện đã hoàn thành"
+                    : "Mới cập nhật"}
               </h1>
             </div>
 
-            {(query || selectedGenre !== "Tất cả" || onlyCompleted) && (
+            {(query || selectedGenre !== "Tất cả" || onlyCompleted || onlyHot) && (
               <div className="flex items-center justify-between text-xs text-[var(--text-muted)] bg-[var(--bg-surface)] border border-[var(--border-warm)] px-3.5 py-2 rounded">
                 <span>
                   Tìm thấy{" "}
